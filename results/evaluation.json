@@ -1,0 +1,122 @@
+{
+  "split": {
+    "classes": 30,
+    "train": 32897,
+    "validation": 4109,
+    "test": 4101,
+    "shared_leaf_ids": 0
+  },
+  "test": [
+    {
+      "variant": "baseline",
+      "name": "기준 MobileNetV2",
+      "count": 4101,
+      "wrong": 1267,
+      "accuracy": 0.6910509631797123,
+      "error": 0.30894903682028774,
+      "top5_accuracy": 0.9378200438917337,
+      "crop_accuracy": 0.8119970738844184,
+      "macro_f1": 0.5316657468719295,
+      "early_recall": 0.18,
+      "early_correct": 18,
+      "early_total": 100,
+      "early_to_septoria": 14,
+      "median_single_photo_ms": 191.28686499971082
+    },
+    {
+      "variant": "C_letterbox",
+      "name": "C · 비율 유지",
+      "count": 4101,
+      "wrong": 1344,
+      "accuracy": 0.6722750548646672,
+      "error": 0.32772494513533285,
+      "top5_accuracy": 0.9248963667398196,
+      "crop_accuracy": 0.8049256278956353,
+      "macro_f1": 0.5126675204341912,
+      "early_recall": 0.2,
+      "early_correct": 20,
+      "early_total": 100,
+      "early_to_septoria": 17,
+      "median_single_photo_ms": 198.55528299922298
+    },
+    {
+      "variant": "D_class_weight",
+      "name": "D · 클래스 가중치",
+      "count": 4101,
+      "wrong": 1158,
+      "accuracy": 0.7176298463789319,
+      "error": 0.28237015362106804,
+      "top5_accuracy": 0.9522067788344306,
+      "crop_accuracy": 0.8505242623750304,
+      "macro_f1": 0.5952801531279415,
+      "early_recall": 0.21,
+      "early_correct": 21,
+      "early_total": 100,
+      "early_to_septoria": 18,
+      "median_single_photo_ms": 251.42132599830802
+    },
+    {
+      "variant": "E_resolution_320",
+      "name": "E · 320×320 입력",
+      "count": 4101,
+      "wrong": 1380,
+      "accuracy": 0.6634967081199707,
+      "error": 0.33650329188002925,
+      "top5_accuracy": 0.9275786393562546,
+      "crop_accuracy": 0.7663984394050232,
+      "macro_f1": 0.4695509642998705,
+      "early_recall": 0.24,
+      "early_correct": 24,
+      "early_total": 100,
+      "early_to_septoria": 11,
+      "median_single_photo_ms": 191.23160600065603
+    },
+    {
+      "variant": "E_finetune_60",
+      "name": "E · 끝 60층 조정",
+      "count": 4101,
+      "wrong": 1317,
+      "accuracy": 0.6788588149231894,
+      "error": 0.32114118507681055,
+      "top5_accuracy": 0.9422092172640819,
+      "crop_accuracy": 0.7932211655693733,
+      "macro_f1": 0.5288629879124057,
+      "early_recall": 0.19,
+      "early_correct": 19,
+      "early_total": 100,
+      "early_to_septoria": 11,
+      "median_single_photo_ms": 139.86241349994089
+    }
+  ],
+  "field": [
+    {
+      "variant": "baseline",
+      "name": "기준 MobileNetV2",
+      "count": 59,
+      "whole_accuracy": 0.0847457627118644,
+      "leaf_accuracy": 0.06779661016949157,
+      "annotated_accuracy": 0.15254237288135597,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 3
+    },
+    {
+      "variant": "D_class_weight",
+      "name": "D · 클래스 가중치",
+      "count": 59,
+      "whole_accuracy": 0.10169491525423724,
+      "leaf_accuracy": 0.0847457627118644,
+      "annotated_accuracy": 0.13559322033898302,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4
+    }
+  ],
+  "mode": "short",
+  "schedule": "단축 평가 · 학습 1,716장 · 검증 574장 · 테스트 4,101장 · 에폭 1+1",
+  "selected": "D_class_weight",
+  "detector": {
+    "count": 59,
+    "matched": 9,
+    "method": "YOLO · 단축 1에폭 · 학습 320×320",
+    "cropped": 58
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "source_photos": 54305,
+  "source_classes": 38,
+  "matched_leaf_number": 41107,
+  "compared_classes": 30,
+  "excluded_classes": [
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___healthy",
+    "Squash___Powdery_mildew",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_mosaic_virus"
+  ],
+  "expected_photos_by_class": {
+    "Apple___Apple_scab": 630,
+    "Apple___Black_rot": 621,
+    "Apple___Cedar_apple_rust": 275,
+    "Apple___healthy": 1645,
+    "Blueberry___healthy": 1502,
+    "Cherry_(including_sour)___Powdery_mildew": 1052,
+    "Cherry_(including_sour)___healthy": 854,
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 513,
+    "Corn_(maize)___Common_rust_": 1192,
+    "Corn_(maize)___Northern_Leaf_Blight": 985,
+    "Corn_(maize)___healthy": 1162,
+    "Grape___Black_rot": 1180,
+    "Grape___Esca_(Black_Measles)": 1383,
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+    "Grape___healthy": 423,
+    "Orange___Haunglongbing_(Citrus_greening)": 5507,
+    "Peach___Bacterial_spot": 2297,
+    "Peach___healthy": 360,
+    "Pepper,_bell___Bacterial_spot": 997,
+    "Pepper,_bell___healthy": 1478,
+    "Potato___Early_blight": 1000,
+    "Potato___Late_blight": 1000,
+    "Potato___healthy": 152,
+    "Raspberry___healthy": 371,
+    "Soybean___healthy": 5090,
+    "Squash___Powdery_mildew": 1835,
+    "Strawberry___Leaf_scorch": 1109,
+    "Strawberry___healthy": 456,
+    "Tomato___Bacterial_spot": 2127,
+    "Tomato___Early_blight": 1000,
+    "Tomato___Late_blight": 1909,
+    "Tomato___Leaf_Mold": 952,
+    "Tomato___Septoria_leaf_spot": 1771,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+    "Tomato___Target_Spot": 1404,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+    "Tomato___Tomato_mosaic_virus": 373,
+    "Tomato___healthy": 1591
+  },
+  "included_photos": 41107,
+  "excluded_photos": 13198,
+  "grouped_photos": {
+    "train": 32897,
+    "val": 4109,
+    "test": 4101
+  },
+  "grouped_leaf_ids": {
+    "train": 6081,
+    "val": 748,
+    "test": 765
+  },
+  "grouped_shared_leaf_ids": 0,
+  "simulated_file_split": {
+    "input_order": "sorted repository paths",
+    "seed": 42,
+    "photos": {
+      "train": 43444,
+      "val": 5430,
+      "test": 5431
+    },
+    "mapped_test_photos": 4103,
+    "test_photos_sharing_train_leaf": 4082,
+    "test_photos_sharing_train_or_val_leaf": 4098,
+    "shared_leaf_ids_train_test": 3074,
+    "shared_leaf_ids_train_val": 3139,
+    "shared_leaf_ids_val_test": 1284
+  },
+  "leafmaps": [
+    {
+      "csv": "Apple_Frogeye Spot.csv",
+      "class": "Apple___Black_rot",
+      "matched": 621,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Apple___Apple_scab.csv",
+      "class": "Apple___Apple_scab",
+      "matched": 630,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Apple___Cedar_apple_rust.csv",
+      "class": "Apple___Cedar_apple_rust",
+      "matched": 275,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Apple___healthy.csv",
+      "class": "Apple___healthy",
+      "matched": 1645,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Blueberry___healthy.csv",
+      "class": "Blueberry___healthy",
+      "matched": 1502,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Cherry_(including_sour)___Powdery_mildew.csv",
+      "class": "Cherry_(including_sour)___Powdery_mildew",
+      "matched": 1052,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Cherry_(including_sour)___healthy.csv",
+      "class": "Cherry_(including_sour)___healthy",
+      "matched": 850,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Grape___Black_rot.csv",
+      "class": "Grape___Black_rot",
+      "matched": 1180,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Grape___Esca_(Black_Measles).csv",
+      "class": "Grape___Esca_(Black_Measles)",
+      "matched": 1383,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot).csv",
+      "class": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "matched": 1076,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Orange___Haunglongbing_(Citrus_greening).csv",
+      "class": "Orange___Haunglongbing_(Citrus_greening)",
+      "matched": 5507,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Peach___Bacterial_spot.csv",
+      "class": "Peach___Bacterial_spot",
+      "matched": 2297,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Peach___healthy.csv",
+      "class": "Peach___healthy",
+      "matched": 360,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Pepper,_bell___Bacterial_spot.csv",
+      "class": "Pepper,_bell___Bacterial_spot",
+      "matched": 997,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Pepper,_bell___healthy.csv",
+      "class": "Pepper,_bell___healthy",
+      "matched": 1476,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Potato___Early_blight.csv",
+      "class": "Potato___Early_blight",
+      "matched": 1000,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Potato___Late_blight.csv",
+      "class": "Potato___Late_blight",
+      "matched": 1000,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Potato___healthy.csv",
+      "class": "Potato___healthy",
+      "matched": 152,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Raspberry___healthy.csv",
+      "class": "Raspberry___healthy",
+      "matched": 371,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Soybean___healthy.csv",
+      "class": "Soybean___healthy",
+      "matched": 5090,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Strawberry___Leaf_scorch.csv",
+      "class": "Strawberry___Leaf_scorch",
+      "matched": 776,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Strawberry___healthy.csv",
+      "class": "Strawberry___healthy",
+      "matched": 456,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Bacterial_spot.csv",
+      "class": "Tomato___Bacterial_spot",
+      "matched": 2127,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Early_blight.csv",
+      "class": "Tomato___Early_blight",
+      "matched": 999,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Late_blight.csv",
+      "class": "Tomato___Late_blight",
+      "matched": 920,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Leaf_Mold.csv",
+      "class": "Tomato___Leaf_Mold",
+      "matched": 952,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Septoria_leaf_spot.csv",
+      "class": "Tomato___Septoria_leaf_spot",
+      "matched": 1000,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Spider_mites Two-spotted_spider_mite.csv",
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "matched": 1676,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Target_Spot.csv",
+      "class": "Tomato___Target_Spot",
+      "matched": 0,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___Tomato_Yellow_Leaf_Curl_Virus.csv",
+      "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "matched": 2738,
+      "ambiguous": 0
+    },
+    {
+      "csv": "Tomato___healthy.csv",
+      "class": "Tomato___healthy",
+      "matched": 999,
+      "ambiguous": 0
+    }
+  ]
+}

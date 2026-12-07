@@ -1,0 +1,17 @@
+{
+  "name": "잎살핌",
+  "short_name": "잎살핌",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F5FAED",
+  "theme_color": "#F5FAED",
+  "description": "잎 사진으로 병해 후보와 관찰 일지를 확인하는 앱",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

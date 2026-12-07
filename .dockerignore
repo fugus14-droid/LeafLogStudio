@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements_server.txt
+!plant_upgrade/
+!plant_upgrade/*.py
+!plant_upgrade/disease_guides.json
+!results/
+!results/*.keras
+!results/*.json
+!results/leaf_detector.pt
+!web_preview/
+!web_preview/**
+!build/
+!build/web/
+!build/web/**

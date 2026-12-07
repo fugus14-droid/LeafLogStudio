@@ -1,0 +1,4956 @@
+{
+  "scope": "PlantDoc TEST의 단일 토마토 라벨 사진, 동일 바이트 제외",
+  "locator": "색상·모양 시제품",
+  "automatic_input": "검출한 잎을 확대하고, 근접 사진과 검출 실패에는 원본을 사용",
+  "n": 59,
+  "models": {
+    "baseline": {
+      "original": {
+        "performance": {
+          "n": 59,
+          "crop_accuracy": 0.3389830508474576,
+          "correct": 5,
+          "wrong": 54,
+          "top1_accuracy": 0.0847457627118644,
+          "top1_error_rate": 0.9152542372881356,
+          "macro_f1": 0.08333333333333333,
+          "macro_f1_classes": 7,
+          "early_blight": {
+            "support": 9,
+            "correct": 2,
+            "recall": 0.2222222222222222,
+            "precision": 0.2857142857142857,
+            "f1": 0.25
+          },
+          "early_to_septoria": 0,
+          "confusions_top10": [
+            {
+              "true": "Tomato___Late_blight",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 4
+            },
+            {
+              "true": "Tomato___healthy",
+              "predicted": "Grape___Esca_(Black_Measles)",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "predicted": "Grape___Esca_(Black_Measles)",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Apple___Apple_scab",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Tomato___Late_blight",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Bacterial_spot",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Early_blight",
+              "predicted": "Apple___Apple_scab",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Tomato___Early_blight",
+              "count": 2
+            }
+          ],
+          "per_class": {
+            "Apple___Apple_scab": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Apple___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Apple___Cedar_apple_rust": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Apple___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Blueberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___Powdery_mildew": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Grape___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Grape___Esca_(Black_Measles)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Orange___Haunglongbing_(Citrus_greening)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Potato___Early_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___Late_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Raspberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Soybean___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Strawberry___Leaf_scorch": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Strawberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 9,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___Early_blight": {
+              "support": 9,
+              "correct": 2,
+              "recall": 0.2222222222222222,
+              "precision": 0.2857142857142857,
+              "f1": 0.25
+            },
+            "Tomato___Late_blight": {
+              "support": 10,
+              "correct": 3,
+              "recall": 0.3,
+              "precision": 0.375,
+              "f1": 0.3333333333333333
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 6,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 11,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 6,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___healthy": {
+              "support": 8,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            }
+          },
+          "top5_accuracy": 0.3728813559322034
+        },
+        "display_policy": [
+          {
+            "threshold": 0.5,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 2,
+            "correct_shown": 0,
+            "wrong_shown": 2,
+            "held": 57,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.03389830508474576,
+            "hold_rate": 0.9661016949152542
+          },
+          {
+            "threshold": 0.6,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 1,
+            "correct_shown": 0,
+            "wrong_shown": 1,
+            "held": 58,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.01694915254237288,
+            "hold_rate": 0.9830508474576272
+          },
+          {
+            "threshold": 0.7,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 1,
+            "correct_shown": 0,
+            "wrong_shown": 1,
+            "held": 58,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.01694915254237288,
+            "hold_rate": 0.9830508474576272
+          }
+        ],
+        "rows": [
+          {
+            "path": "%2320+Bacterial+Spot+and+Speck.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.16086125373840332,
+            "true_label_score": 0.05224943161010742,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "0.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.27920567989349365,
+            "true_label_score": 0.006474358029663563,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Potato___Late_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "039b47d574bc4bb8a14259a1cd96a741.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.30756545066833496,
+            "true_label_score": 0.30756545066833496,
+            "top5": [
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Tomato___Late_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.22923369705677032,
+            "true_label_score": 0.06518017500638962,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Pepper,_bell___healthy",
+              "Apple___healthy",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "100983448.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.27626141905784607,
+            "true_label_score": 0.08877813071012497,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "11-40580_5.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.15043900907039642,
+            "true_label_score": 0.08450710028409958,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Esca_(Black_Measles)",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Blueberry___healthy"
+            ]
+          },
+          {
+            "path": "110822-206-Tomato-blight.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.1568276733160019,
+            "true_label_score": 0.1309678554534912,
+            "top5": [
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Apple___Apple_scab",
+              "Apple___Black_rot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "1234080-Early-Blight.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.204298198223114,
+            "true_label_score": 0.04155823960900307,
+            "top5": [
+              "Apple___Apple_scab",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Late_blight",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "1684.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.30214837193489075,
+            "true_label_score": 0.0071474709548056126,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Grape___Black_rot",
+              "Apple___Apple_scab",
+              "Tomato___Leaf_Mold",
+              "Cherry_(including_sour)___healthy"
+            ]
+          },
+          {
+            "path": "17fc47.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.31198030710220337,
+            "true_label_score": 0.003516777651384473,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Tomato___Bacterial_spot",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "18c.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.24172046780586243,
+            "true_label_score": 0.24172046780586243,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___healthy",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "2013-08-20-06.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.3152627944946289,
+            "true_label_score": 0.0015011763898655772,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Grape___Black_rot",
+              "Tomato___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "2STEM.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.2600434720516205,
+            "true_label_score": 0.06381617486476898,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "2septoria-tomato.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.3973550498485565,
+            "true_label_score": 0.060885582119226456,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Tomato___Septoria_leaf_spot",
+              "Grape___Esca_(Black_Measles)"
+            ]
+          },
+          {
+            "path": "49%20Leafmold%20Bottom.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Bacterial_spot",
+            "score": 0.10936179757118225,
+            "true_label_score": 0.06461526453495026,
+            "top5": [
+              "Tomato___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Tomato___Leaf_Mold",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "50%20Leafmold%20Top.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+            "score": 0.19111451506614685,
+            "true_label_score": 0.051516398787498474,
+            "top5": [
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Early_blight",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "55830b60a7cf2.image.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.4799232482910156,
+            "true_label_score": 0.012433476746082306,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "6134794031202304.jpeg.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.2642953395843506,
+            "true_label_score": 0.018535733222961426,
+            "top5": [
+              "Apple___Apple_scab",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___Cedar_apple_rust",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "636227737977191231-septoria-leaf-spot-VT.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.1464037150144577,
+            "true_label_score": 0.040455494076013565,
+            "top5": [
+              "Tomato___Late_blight",
+              "Apple___Apple_scab",
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "636368370164094909-late-blight-15-.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.20303188264369965,
+            "true_label_score": 0.20303188264369965,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "6447731_orig.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.17125913500785828,
+            "true_label_score": 0.030569927766919136,
+            "top5": [
+              "Apple___Apple_scab",
+              "Pepper,_bell___healthy",
+              "Pepper,_bell___Bacterial_spot",
+              "Apple___Cedar_apple_rust",
+              "Blueberry___healthy"
+            ]
+          },
+          {
+            "path": "7-17-Photo3_Septoria-MARY.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.3269403874874115,
+            "true_label_score": 0.036042891442775726,
+            "top5": [
+              "Tomato___Early_blight",
+              "Tomato___Bacterial_spot",
+              "Peach___Bacterial_spot",
+              "Soybean___healthy",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "70.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.33708998560905457,
+            "true_label_score": 0.040094103664159775,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___healthy",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Bacterial_spot",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "8226402877_9abf151b5b_b.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.15788307785987854,
+            "true_label_score": 0.005942885298281908,
+            "top5": [
+              "Apple___Apple_scab",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "90e2c0.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Apple___Cedar_apple_rust",
+            "score": 0.11623810231685638,
+            "true_label_score": 0.008918263018131256,
+            "top5": [
+              "Apple___Cedar_apple_rust",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___healthy",
+              "Blueberry___healthy",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "BIGSD.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.1917468160390854,
+            "true_label_score": 0.0036920723505318165,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot",
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "Bacterial_spots563.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.16409042477607727,
+            "true_label_score": 0.02572500891983509,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Grape___Esca_(Black_Measles)"
+            ]
+          },
+          {
+            "path": "DSCN1015.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.2257329821586609,
+            "true_label_score": 0.0055671376176178455,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Blueberry___healthy",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Apple___Apple_scab",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "E%29Tomato-late-blight-foliar.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.14633134007453918,
+            "true_label_score": 0.02773253247141838,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Soybean___healthy",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "IMG_1246.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Blueberry___healthy",
+            "score": 0.1495332568883896,
+            "true_label_score": 0.01404302753508091,
+            "top5": [
+              "Blueberry___healthy",
+              "Pepper,_bell___healthy",
+              "Apple___Apple_scab",
+              "Apple___healthy",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "IMG_5808.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.21816395223140717,
+            "true_label_score": 0.0402984544634819,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Tomato___Early_blight",
+              "Grape___Black_rot",
+              "Blueberry___healthy"
+            ]
+          },
+          {
+            "path": "LateBlt09_06.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.22265936434268951,
+            "true_label_score": 0.1957303285598755,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "RARZ4.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.22458775341510773,
+            "true_label_score": 0.05213817581534386,
+            "top5": [
+              "Apple___Apple_scab",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "Shoemaker_7068.JPG.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___Cedar_apple_rust",
+            "score": 0.11625747382640839,
+            "true_label_score": 0.07264845073223114,
+            "top5": [
+              "Apple___Cedar_apple_rust",
+              "Grape___Esca_(Black_Measles)",
+              "Pepper,_bell___healthy",
+              "Grape___Black_rot",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "Tom_Bact3.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.171121746301651,
+            "true_label_score": 0.028480058535933495,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Apple___healthy",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "Tom_Bact7.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.18953371047973633,
+            "true_label_score": 0.017021186649799347,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Early_blight",
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Peach___healthy",
+              "Grape___Black_rot"
+            ]
+          },
+          {
+            "path": "Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.18374063074588776,
+            "true_label_score": 0.022640855982899666,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+            ]
+          },
+          {
+            "path": "Tomato59.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.23640741407871246,
+            "true_label_score": 0.0011960749980062246,
+            "top5": [
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Tomato___Leaf_Mold",
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "Tomato_leaf.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.14423291385173798,
+            "true_label_score": 0.00360942748375237,
+            "top5": [
+              "Apple___Apple_scab",
+              "Grape___Black_rot",
+              "Apple___Cedar_apple_rust",
+              "Apple___healthy",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "bact-spot-fig-1.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.3093447983264923,
+            "true_label_score": 0.05177096650004387,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Pepper,_bell___healthy",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "black_leaf_mold_in_zina_tina.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.23388397693634033,
+            "true_label_score": 0.03410675749182701,
+            "top5": [
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "bugs-and-blight-061.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.1659419685602188,
+            "true_label_score": 0.06212162226438522,
+            "top5": [
+              "Apple___Apple_scab",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Late_blight",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "dsc_8148cs.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.304323673248291,
+            "true_label_score": 0.304323673248291,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Peach___Bacterial_spot",
+              "Tomato___Leaf_Mold",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "dscn3175.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.20082733035087585,
+            "true_label_score": 0.13083747029304504,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Tomato___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "dscn6689.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.16238246858119965,
+            "true_label_score": 0.0063637602142989635,
+            "top5": [
+              "Tomato___Early_blight",
+              "Pepper,_bell___healthy",
+              "Apple___Cedar_apple_rust",
+              "Apple___Apple_scab",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "early-blight-septoria-ls-fig-3.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.14719930291175842,
+            "true_label_score": 0.040800463408231735,
+            "top5": [
+              "Tomato___Early_blight",
+              "Apple___Cedar_apple_rust",
+              "Apple___Apple_scab",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "early_blight1-150x150.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.820628821849823,
+            "true_label_score": 0.03704238682985306,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Potato___Late_blight",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "earlyblight21_.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Grape___Black_rot",
+            "score": 0.1337360143661499,
+            "true_label_score": 0.04155009612441063,
+            "top5": [
+              "Grape___Black_rot",
+              "Apple___Apple_scab",
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "fungus-univ-of-minnesoeta.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.32279545068740845,
+            "true_label_score": 0.03657194972038269,
+            "top5": [
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Apple___Cedar_apple_rust",
+              "Potato___Late_blight"
+            ]
+          },
+          {
+            "path": "fwa2013313115151.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.16552384197711945,
+            "true_label_score": 0.005462130066007376,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Apple___Apple_scab",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "glyphosate.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.23456119000911713,
+            "true_label_score": 0.006514270789921284,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___Bacterial_spot",
+              "Grape___Esca_(Black_Measles)",
+              "Peach___Bacterial_spot",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "image.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.2558378577232361,
+            "true_label_score": 0.024124564602971077,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "late_blight_tomato_leaf_spore1x1200.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Bacterial_spot",
+            "score": 0.19338467717170715,
+            "true_label_score": 0.10418768972158432,
+            "top5": [
+              "Tomato___Bacterial_spot",
+              "Soybean___healthy",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Potato___Late_blight"
+            ]
+          },
+          {
+            "path": "main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.2205984741449356,
+            "true_label_score": 0.013623891398310661,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Grape___Black_rot",
+              "Tomato___Leaf_Mold",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ]
+          },
+          {
+            "path": "sept4disease-019.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.5617251992225647,
+            "true_label_score": 0.03215109184384346,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Tomato___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "tomato_V8.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Leaf_Mold",
+            "score": 0.26358577609062195,
+            "true_label_score": 0.09072856605052948,
+            "top5": [
+              "Tomato___Leaf_Mold",
+              "Tomato___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Late_blight",
+              "Potato___Late_blight"
+            ]
+          },
+          {
+            "path": "tomato_bacterial-speck_01_zoom.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.13424573838710785,
+            "true_label_score": 0.06516630947589874,
+            "top5": [
+              "Apple___Apple_scab",
+              "Tomato___Early_blight",
+              "Tomato___Septoria_leaf_spot",
+              "Apple___Cedar_apple_rust",
+              "Grape___Black_rot"
+            ]
+          },
+          {
+            "path": "tomato_early-blight_01_zoom.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.17116500437259674,
+            "true_label_score": 0.17116500437259674,
+            "top5": [
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___Apple_scab",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "tylcv-seminar-1-638.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.2452622354030609,
+            "true_label_score": 0.02951641194522381,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Apple___Apple_scab",
+              "Tomato___Late_blight"
+            ]
+          }
+        ]
+      },
+      "automatic": {
+        "performance": {
+          "n": 59,
+          "crop_accuracy": 0.22033898305084745,
+          "correct": 5,
+          "wrong": 54,
+          "top1_accuracy": 0.0847457627118644,
+          "top1_error_rate": 0.9152542372881356,
+          "macro_f1": 0.12333856619570906,
+          "macro_f1_classes": 7,
+          "early_blight": {
+            "support": 9,
+            "correct": 1,
+            "recall": 0.1111111111111111,
+            "precision": 0.2,
+            "f1": 0.14285714285714285
+          },
+          "early_to_septoria": 0,
+          "confusions_top10": [
+            {
+              "true": "Tomato___Early_blight",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 5
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 4
+            },
+            {
+              "true": "Tomato___Late_blight",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 4
+            },
+            {
+              "true": "Tomato___Bacterial_spot",
+              "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Bacterial_spot",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "count": 2
+            },
+            {
+              "true": "Tomato___healthy",
+              "predicted": "Pepper,_bell___healthy",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 2
+            },
+            {
+              "true": "Tomato___healthy",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Leaf_Mold",
+              "predicted": "Tomato___Early_blight",
+              "count": 2
+            }
+          ],
+          "per_class": {
+            "Apple___Apple_scab": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Apple___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Apple___Cedar_apple_rust": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Apple___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Blueberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___Powdery_mildew": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Grape___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Grape___Esca_(Black_Measles)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Orange___Haunglongbing_(Citrus_greening)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Potato___Early_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___Late_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Potato___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Raspberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Soybean___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Strawberry___Leaf_scorch": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Strawberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 9,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            },
+            "Tomato___Early_blight": {
+              "support": 9,
+              "correct": 1,
+              "recall": 0.1111111111111111,
+              "precision": 0.2,
+              "f1": 0.14285714285714285
+            },
+            "Tomato___Late_blight": {
+              "support": 10,
+              "correct": 1,
+              "recall": 0.1,
+              "precision": 0.5,
+              "f1": 0.16666666666666666
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 6,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 11,
+              "correct": 1,
+              "recall": 0.09090909090909091,
+              "precision": 0.5,
+              "f1": 0.15384615384615385
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 6,
+              "correct": 2,
+              "recall": 0.3333333333333333,
+              "precision": 0.5,
+              "f1": 0.4
+            },
+            "Tomato___healthy": {
+              "support": 8,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            }
+          },
+          "top5_accuracy": 0.3389830508474576
+        },
+        "display_policy": [
+          {
+            "threshold": 0.5,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 10,
+            "correct_shown": 1,
+            "wrong_shown": 9,
+            "held": 49,
+            "crop_holds": 0,
+            "shown_accuracy": 0.1,
+            "wrong_display_rate": 0.15254237288135594,
+            "hold_rate": 0.8305084745762712
+          },
+          {
+            "threshold": 0.6,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 4,
+            "correct_shown": 0,
+            "wrong_shown": 4,
+            "held": 55,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.06779661016949153,
+            "hold_rate": 0.9322033898305084
+          },
+          {
+            "threshold": 0.7,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 3,
+            "correct_shown": 0,
+            "wrong_shown": 3,
+            "held": 56,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.05084745762711865,
+            "hold_rate": 0.9491525423728814
+          }
+        ],
+        "rows": [
+          {
+            "path": "%2320+Bacterial+Spot+and+Speck.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.24814766645431519,
+            "true_label_score": 0.008661236613988876,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Grape___Esca_(Black_Measles)",
+              "Potato___Late_blight",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "0.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.2689696252346039,
+            "true_label_score": 0.13491788506507874,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Peach___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot",
+              "Potato___Late_blight",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "039b47d574bc4bb8a14259a1cd96a741.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.313449501991272,
+            "true_label_score": 0.313449501991272,
+            "top5": [
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Late_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.40019577741622925,
+            "true_label_score": 0.016313225030899048,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Soybean___healthy",
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "100983448.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.45969364047050476,
+            "true_label_score": 0.11198678612709045,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Potato___Late_blight",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "11-40580_5.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.20129160583019257,
+            "true_label_score": 0.20129160583019257,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Early_blight",
+              "Tomato___Leaf_Mold",
+              "Tomato___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "110822-206-Tomato-blight.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.286537766456604,
+            "true_label_score": 0.286537766456604,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Tomato___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "1234080-Early-Blight.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.14222542941570282,
+            "true_label_score": 0.057671211659908295,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "1684.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.33636242151260376,
+            "true_label_score": 0.023272858932614326,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Soybean___healthy",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "17fc47.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.4019150733947754,
+            "true_label_score": 0.009852934628725052,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___healthy",
+              "Cherry_(including_sour)___healthy",
+              "Pepper,_bell___healthy",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "18c.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.3813018798828125,
+            "true_label_score": 0.01252676546573639,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Early_blight",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "2013-08-20-06.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.3448994755744934,
+            "true_label_score": 0.0030830830801278353,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "2STEM.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.17354653775691986,
+            "true_label_score": 0.10127400606870651,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Septoria_leaf_spot",
+              "Apple___Apple_scab",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "2septoria-tomato.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.4222623407840729,
+            "true_label_score": 0.17761318385601044,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Septoria_leaf_spot",
+              "Peach___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "49%20Leafmold%20Bottom.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.5941060185432434,
+            "true_label_score": 0.0018869424238801003,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "50%20Leafmold%20Top.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.36500975489616394,
+            "true_label_score": 0.0032995191868394613,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "55830b60a7cf2.image.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Cedar_apple_rust",
+            "score": 0.20257607102394104,
+            "true_label_score": 0.040535666048526764,
+            "top5": [
+              "Apple___Cedar_apple_rust",
+              "Apple___Apple_scab",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Grape___Black_rot",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "6134794031202304.jpeg.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.28273361921310425,
+            "true_label_score": 0.28273361921310425,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Strawberry___Leaf_scorch",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "636227737977191231-septoria-leaf-spot-VT.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.27731016278266907,
+            "true_label_score": 0.01831284910440445,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "636368370164094909-late-blight-15-.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.19595268368721008,
+            "true_label_score": 0.06262385845184326,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Soybean___healthy",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "6447731_orig.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.685858428478241,
+            "true_label_score": 0.007397758308798075,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Early_blight",
+              "Apple___Black_rot",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "7-17-Photo3_Septoria-MARY.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.5024309158325195,
+            "true_label_score": 0.01500379666686058,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "70.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.3556098937988281,
+            "true_label_score": 0.011536938138306141,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Soybean___healthy",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "8226402877_9abf151b5b_b.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.5094774961471558,
+            "true_label_score": 0.5094774961471558,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "90e2c0.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.1737876534461975,
+            "true_label_score": 0.008103420957922935,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "BIGSD.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.5939146280288696,
+            "true_label_score": 0.006829926744103432,
+            "top5": [
+              "Tomato___Early_blight",
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "Bacterial_spots563.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.18577010929584503,
+            "true_label_score": 0.006517381872981787,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Blueberry___healthy",
+              "Peach___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot"
+            ]
+          },
+          {
+            "path": "DSCN1015.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.38799551129341125,
+            "true_label_score": 0.0032198550179600716,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Blueberry___healthy",
+              "Cherry_(including_sour)___healthy"
+            ]
+          },
+          {
+            "path": "E%29Tomato-late-blight-foliar.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.16219577193260193,
+            "true_label_score": 0.06255840510129929,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "IMG_1246.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Blueberry___healthy",
+            "score": 0.19197474420070648,
+            "true_label_score": 0.0034036785364151,
+            "top5": [
+              "Blueberry___healthy",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___Bacterial_spot",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "IMG_5808.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.2214680016040802,
+            "true_label_score": 0.01084104087203741,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Pepper,_bell___healthy",
+              "Pepper,_bell___Bacterial_spot",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "LateBlt09_06.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Potato___Late_blight",
+            "score": 0.2767940163612366,
+            "true_label_score": 0.03991679847240448,
+            "top5": [
+              "Potato___Late_blight",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "RARZ4.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.14479127526283264,
+            "true_label_score": 0.015104684047400951,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Pepper,_bell___Bacterial_spot",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "Shoemaker_7068.JPG.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.3206532895565033,
+            "true_label_score": 0.03511243313550949,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "Tom_Bact3.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.7373926043510437,
+            "true_label_score": 0.0017493724590167403,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot",
+              "Apple___healthy",
+              "Strawberry___healthy"
+            ]
+          },
+          {
+            "path": "Tom_Bact7.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.2921658754348755,
+            "true_label_score": 0.001380837638862431,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.23625974357128143,
+            "true_label_score": 0.02689492516219616,
+            "top5": [
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Tomato___Leaf_Mold",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "Tomato59.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.18504297733306885,
+            "true_label_score": 0.0034613560419529676,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Cherry_(including_sour)___healthy",
+              "Tomato___Leaf_Mold",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "Tomato_leaf.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.3809983432292938,
+            "true_label_score": 0.00032430747523903847,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Blueberry___healthy",
+              "Soybean___healthy",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "bact-spot-fig-1.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.3514629006385803,
+            "true_label_score": 0.017796669155359268,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Septoria_leaf_spot",
+              "Peach___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "black_leaf_mold_in_zina_tina.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.23405475914478302,
+            "true_label_score": 0.04085526615381241,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___healthy",
+              "Grape___Black_rot",
+              "Blueberry___healthy",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "bugs-and-blight-061.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.2182847112417221,
+            "true_label_score": 0.07072020322084427,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Early_blight",
+              "Raspberry___healthy"
+            ]
+          },
+          {
+            "path": "dsc_8148cs.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.8241463303565979,
+            "true_label_score": 0.015346769243478775,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Soybean___healthy",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Late_blight",
+              "Apple___Black_rot"
+            ]
+          },
+          {
+            "path": "dscn3175.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___Cedar_apple_rust",
+            "score": 0.1663455218076706,
+            "true_label_score": 0.09076973795890808,
+            "top5": [
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Grape___Black_rot",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "dscn6689.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.17222219705581665,
+            "true_label_score": 0.030814483761787415,
+            "top5": [
+              "Tomato___Early_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___healthy",
+              "Apple___Cedar_apple_rust",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "early-blight-septoria-ls-fig-3.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.1906132698059082,
+            "true_label_score": 0.04211084544658661,
+            "top5": [
+              "Apple___Apple_scab",
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Grape___Black_rot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "early_blight1-150x150.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.5211806297302246,
+            "true_label_score": 0.0688496083021164,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Soybean___healthy"
+            ]
+          },
+          {
+            "path": "earlyblight21_.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.17070667445659637,
+            "true_label_score": 0.1536099910736084,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Apple___Apple_scab",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "fungus-univ-of-minnesoeta.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.1962035596370697,
+            "true_label_score": 0.09268602728843689,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Tomato___Leaf_Mold",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "fwa2013313115151.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.2084524929523468,
+            "true_label_score": 0.01783529482781887,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Pepper,_bell___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "glyphosate.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.7047805190086365,
+            "true_label_score": 0.000710233929567039,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "image.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Pepper,_bell___healthy",
+            "score": 0.3833252489566803,
+            "true_label_score": 0.06560099124908447,
+            "top5": [
+              "Pepper,_bell___healthy",
+              "Peach___Bacterial_spot",
+              "Tomato___Late_blight",
+              "Tomato___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "late_blight_tomato_leaf_spore1x1200.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.2937750220298767,
+            "true_label_score": 0.04640604183077812,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Soybean___healthy",
+              "Pepper,_bell___healthy",
+              "Tomato___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.21208885312080383,
+            "true_label_score": 0.01630842685699463,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "sept4disease-019.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.18138885498046875,
+            "true_label_score": 0.02767019160091877,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Pepper,_bell___healthy",
+              "Tomato___Bacterial_spot",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "tomato_V8.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.12425767630338669,
+            "true_label_score": 0.10300348699092865,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Early_blight",
+              "Tomato___Leaf_Mold",
+              "Tomato___Late_blight",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "tomato_bacterial-speck_01_zoom.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.16064532101154327,
+            "true_label_score": 0.027365518733859062,
+            "top5": [
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Peach___Bacterial_spot",
+              "Apple___Apple_scab",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "tomato_early-blight_01_zoom.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.557806134223938,
+            "true_label_score": 0.025508422404527664,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Black_rot",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "tylcv-seminar-1-638.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.32828691601753235,
+            "true_label_score": 0.0776103213429451,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Apple___Apple_scab",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight"
+            ]
+          }
+        ]
+      },
+      "largest_leaf_box": {
+        "performance": {
+          "n": 59,
+          "crop_accuracy": 0.3728813559322034,
+          "correct": 9,
+          "wrong": 50,
+          "top1_accuracy": 0.15254237288135597,
+          "top1_error_rate": 0.847457627118644,
+          "macro_f1": 0.17422969187675072,
+          "macro_f1_classes": 7,
+          "early_blight": {
+            "support": 9,
+            "correct": 3,
+            "recall": 0.3333333333333333,
+            "precision": 0.375,
+            "f1": 0.35294117647058826
+          },
+          "early_to_septoria": 0,
+          "confusions_top10": [
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 5
+            },
+            {
+              "true": "Tomato___healthy",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Early_blight",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 3
+            },
+            {
+              "true": "Tomato___Bacterial_spot",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "predicted": "Grape___Esca_(Black_Measles)",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Septoria_leaf_spot",
+              "predicted": "Apple___Apple_scab",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Late_blight",
+              "predicted": "Cherry_(including_sour)___Powdery_mildew",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Leaf_Mold",
+              "predicted": "Tomato___Early_blight",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Late_blight",
+              "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "count": 2
+            },
+            {
+              "true": "Tomato___Bacterial_spot",
+              "predicted": "Peach___Bacterial_spot",
+              "count": 2
+            }
+          ],
+          "per_class": {
+            "Apple___Apple_scab": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Apple___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Apple___Cedar_apple_rust": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Apple___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Blueberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___Powdery_mildew": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Cherry_(including_sour)___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Grape___Black_rot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Grape___Esca_(Black_Measles)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Orange___Haunglongbing_(Citrus_greening)": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Peach___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___Early_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___Late_blight": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Potato___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Raspberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Soybean___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Strawberry___Leaf_scorch": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Strawberry___healthy": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": null,
+              "f1": null
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 9,
+              "correct": 1,
+              "recall": 0.1111111111111111,
+              "precision": 1.0,
+              "f1": 0.2
+            },
+            "Tomato___Early_blight": {
+              "support": 9,
+              "correct": 3,
+              "recall": 0.3333333333333333,
+              "precision": 0.375,
+              "f1": 0.35294117647058826
+            },
+            "Tomato___Late_blight": {
+              "support": 10,
+              "correct": 3,
+              "recall": 0.3,
+              "precision": 0.6,
+              "f1": 0.4
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 6,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 11,
+              "correct": 2,
+              "recall": 0.18181818181818182,
+              "precision": 0.5,
+              "f1": 0.26666666666666666
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "correct": 0,
+              "recall": null,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 6,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": 0.0,
+              "f1": 0.0
+            },
+            "Tomato___healthy": {
+              "support": 8,
+              "correct": 0,
+              "recall": 0.0,
+              "precision": null,
+              "f1": 0.0
+            }
+          },
+          "top5_accuracy": 0.3220338983050847
+        },
+        "display_policy": [
+          {
+            "threshold": 0.5,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 3,
+            "correct_shown": 0,
+            "wrong_shown": 3,
+            "held": 56,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.05084745762711865,
+            "hold_rate": 0.9491525423728814
+          },
+          {
+            "threshold": 0.6,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 2,
+            "correct_shown": 0,
+            "wrong_shown": 2,
+            "held": 57,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.03389830508474576,
+            "hold_rate": 0.9661016949152542
+          },
+          {
+            "threshold": 0.7,
+            "known_crop_supplied": false,
+            "n": 59,
+            "shown": 1,
+            "correct_shown": 0,
+            "wrong_shown": 1,
+            "held": 58,
+            "crop_holds": 0,
+            "shown_accuracy": 0.0,
+            "wrong_display_rate": 0.01694915254237288,
+            "hold_rate": 0.9830508474576272
+          }
+        ],
+        "rows": [
+          {
+            "path": "%2320+Bacterial+Spot+and+Speck.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.1385613977909088,
+            "true_label_score": 0.01846902072429657,
+            "top5": [
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Peach___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Cherry_(including_sour)___healthy"
+            ]
+          },
+          {
+            "path": "0.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.1468856930732727,
+            "true_label_score": 0.05293513461947441,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Tomato___Bacterial_spot",
+              "Potato___Late_blight"
+            ]
+          },
+          {
+            "path": "039b47d574bc4bb8a14259a1cd96a741.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.22032277286052704,
+            "true_label_score": 0.22032277286052704,
+            "top5": [
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.21821729838848114,
+            "true_label_score": 0.038267336785793304,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Black_rot",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Late_blight",
+              "Cherry_(including_sour)___healthy"
+            ]
+          },
+          {
+            "path": "100983448.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.22511440515518188,
+            "true_label_score": 0.12216158956289291,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Potato___Early_blight"
+            ]
+          },
+          {
+            "path": "11-40580_5.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.1634054183959961,
+            "true_label_score": 0.01121053658425808,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "110822-206-Tomato-blight.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.2073073387145996,
+            "true_label_score": 0.2073073387145996,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Apple___healthy",
+              "Apple___Apple_scab",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "1234080-Early-Blight.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.13106997311115265,
+            "true_label_score": 0.0782095342874527,
+            "top5": [
+              "Apple___Apple_scab",
+              "Grape___Black_rot",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Early_blight",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "1684.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.12083183228969574,
+            "true_label_score": 0.023515870794653893,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Septoria_leaf_spot",
+              "Grape___Black_rot",
+              "Pepper,_bell___healthy",
+              "Blueberry___healthy"
+            ]
+          },
+          {
+            "path": "17fc47.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.24982935190200806,
+            "true_label_score": 0.009951750747859478,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Potato___Late_blight",
+              "Pepper,_bell___healthy",
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "18c.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.27186107635498047,
+            "true_label_score": 0.27186107635498047,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___healthy"
+            ]
+          },
+          {
+            "path": "2013-08-20-06.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.12700165808200836,
+            "true_label_score": 0.0029406666290014982,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Soybean___healthy",
+              "Blueberry___healthy",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "2STEM.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.1842087358236313,
+            "true_label_score": 0.06974204629659653,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Soybean___healthy",
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ]
+          },
+          {
+            "path": "2septoria-tomato.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+            "score": 0.18869109451770782,
+            "true_label_score": 0.08726326376199722,
+            "top5": [
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Bacterial_spot",
+              "Tomato___Late_blight",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "49%20Leafmold%20Bottom.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.11103623360395432,
+            "true_label_score": 0.029258795082569122,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Bacterial_spot",
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Potato___Late_blight",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "50%20Leafmold%20Top.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+            "score": 0.12441691011190414,
+            "true_label_score": 0.09488502144813538,
+            "top5": [
+              "Tomato___Spider_mites Two-spotted_spider_mite",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Leaf_Mold",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "55830b60a7cf2.image.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.3783659040927887,
+            "true_label_score": 0.015950169414281845,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___healthy",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "6134794031202304.jpeg.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.3155951201915741,
+            "true_label_score": 0.02608744613826275,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Pepper,_bell___healthy",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "636227737977191231-septoria-leaf-spot-VT.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.16220685839653015,
+            "true_label_score": 0.16220685839653015,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Late_blight",
+              "Peach___Bacterial_spot",
+              "Potato___Early_blight",
+              "Pepper,_bell___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "636368370164094909-late-blight-15-.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Apple___healthy",
+            "score": 0.2607826888561249,
+            "true_label_score": 0.09764579683542252,
+            "top5": [
+              "Apple___healthy",
+              "Tomato___Late_blight",
+              "Pepper,_bell___healthy",
+              "Tomato___Early_blight",
+              "Tomato___healthy"
+            ]
+          },
+          {
+            "path": "6447731_orig.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.15184253454208374,
+            "true_label_score": 0.028006328269839287,
+            "top5": [
+              "Apple___Apple_scab",
+              "Pepper,_bell___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Bacterial_spot",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "7-17-Photo3_Septoria-MARY.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.5167527794837952,
+            "true_label_score": 0.022088509052991867,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Tomato___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "70.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.12045256793498993,
+            "true_label_score": 0.015393170528113842,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Esca_(Black_Measles)",
+              "Apple___healthy",
+              "Apple___Apple_scab",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "8226402877_9abf151b5b_b.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Grape___Esca_(Black_Measles)",
+            "score": 0.1747436821460724,
+            "true_label_score": 0.008951165713369846,
+            "top5": [
+              "Grape___Esca_(Black_Measles)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Apple___healthy",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "90e2c0.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.12264782935380936,
+            "true_label_score": 0.0027272645384073257,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___healthy",
+              "Tomato___Early_blight",
+              "Apple___Cedar_apple_rust",
+              "Apple___Black_rot"
+            ]
+          },
+          {
+            "path": "BIGSD.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.33301910758018494,
+            "true_label_score": 0.006928643677383661,
+            "top5": [
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Soybean___healthy"
+            ]
+          },
+          {
+            "path": "Bacterial_spots563.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.12169325351715088,
+            "true_label_score": 0.01460135169327259,
+            "top5": [
+              "Apple___Apple_scab",
+              "Peach___Bacterial_spot",
+              "Grape___Esca_(Black_Measles)",
+              "Pepper,_bell___healthy",
+              "Tomato___Early_blight"
+            ]
+          },
+          {
+            "path": "DSCN1015.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.24975940585136414,
+            "true_label_score": 0.005438454449176788,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Blueberry___healthy",
+              "Apple___Cedar_apple_rust",
+              "Pepper,_bell___healthy"
+            ]
+          },
+          {
+            "path": "E%29Tomato-late-blight-foliar.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Soybean___healthy",
+            "score": 0.22458511590957642,
+            "true_label_score": 0.02464432083070278,
+            "top5": [
+              "Soybean___healthy",
+              "Potato___Late_blight",
+              "Apple___healthy",
+              "Pepper,_bell___healthy",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "IMG_1246.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Blueberry___healthy",
+            "score": 0.14429567754268646,
+            "true_label_score": 0.014935476705431938,
+            "top5": [
+              "Blueberry___healthy",
+              "Apple___Apple_scab",
+              "Grape___Esca_(Black_Measles)",
+              "Pepper,_bell___healthy",
+              "Grape___Black_rot"
+            ]
+          },
+          {
+            "path": "IMG_5808.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Grape___Black_rot",
+            "score": 0.13852721452713013,
+            "true_label_score": 0.028416255488991737,
+            "top5": [
+              "Grape___Black_rot",
+              "Apple___Apple_scab",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Blueberry___healthy",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "LateBlt09_06.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.17905527353286743,
+            "true_label_score": 0.06401774287223816,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Early_blight",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "RARZ4.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.1576348841190338,
+            "true_label_score": 0.1576348841190338,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "Shoemaker_7068.JPG.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.17106188833713531,
+            "true_label_score": 0.08813818544149399,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Black_rot",
+              "Blueberry___healthy",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)"
+            ]
+          },
+          {
+            "path": "Tom_Bact3.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Bacterial_spot",
+            "score": 0.22916702926158905,
+            "true_label_score": 0.22916702926158905,
+            "top5": [
+              "Tomato___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Late_blight",
+              "Apple___Black_rot"
+            ]
+          },
+          {
+            "path": "Tom_Bact7.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.18369416892528534,
+            "true_label_score": 0.0022322055883705616,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Early_blight",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.21769168972969055,
+            "true_label_score": 0.012410320341587067,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Pepper,_bell___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "Tomato59.JPG.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.28948062658309937,
+            "true_label_score": 0.002516454318538308,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Pepper,_bell___Bacterial_spot",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "Tomato_leaf.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Grape___Black_rot",
+            "score": 0.13738350570201874,
+            "true_label_score": 0.0029198017437011003,
+            "top5": [
+              "Grape___Black_rot",
+              "Apple___Apple_scab",
+              "Apple___healthy",
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          },
+          {
+            "path": "bact-spot-fig-1.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.26886090636253357,
+            "true_label_score": 0.030894793570041656,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Pepper,_bell___healthy",
+              "Pepper,_bell___Bacterial_spot",
+              "Peach___Bacterial_spot",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "black_leaf_mold_in_zina_tina.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.19184516370296478,
+            "true_label_score": 0.030272601172327995,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Bacterial_spot",
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Early_blight",
+              "Potato___Late_blight"
+            ]
+          },
+          {
+            "path": "bugs-and-blight-061.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.123647041618824,
+            "true_label_score": 0.04166540503501892,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab",
+              "Peach___Bacterial_spot",
+              "Apple___Cedar_apple_rust",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "dsc_8148cs.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.3416712284088135,
+            "true_label_score": 0.3416712284088135,
+            "top5": [
+              "Tomato___Late_blight",
+              "Potato___Late_blight",
+              "Tomato___Leaf_Mold",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "dscn3175.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.12911474704742432,
+            "true_label_score": 0.12911474704742432,
+            "top5": [
+              "Tomato___Early_blight",
+              "Apple___Apple_scab",
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Peach___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "dscn6689.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.16415941715240479,
+            "true_label_score": 0.008675439283251762,
+            "top5": [
+              "Tomato___Early_blight",
+              "Pepper,_bell___healthy",
+              "Apple___Cedar_apple_rust",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Apple___Apple_scab"
+            ]
+          },
+          {
+            "path": "early-blight-septoria-ls-fig-3.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Apple___Apple_scab",
+            "score": 0.3145935535430908,
+            "true_label_score": 0.023646296933293343,
+            "top5": [
+              "Apple___Apple_scab",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "early_blight1-150x150.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.8308312892913818,
+            "true_label_score": 0.05041958764195442,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Potato___Late_blight",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "earlyblight21_.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.15942785143852234,
+            "true_label_score": 0.15942785143852234,
+            "top5": [
+              "Tomato___Early_blight",
+              "Apple___Apple_scab",
+              "Grape___Black_rot",
+              "Tomato___Bacterial_spot",
+              "Apple___Cedar_apple_rust"
+            ]
+          },
+          {
+            "path": "fungus-univ-of-minnesoeta.jpg",
+            "truth": "Tomato___Leaf_Mold",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Late_blight",
+            "score": 0.23146897554397583,
+            "true_label_score": 0.023373758420348167,
+            "top5": [
+              "Tomato___Late_blight",
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Grape___Esca_(Black_Measles)"
+            ]
+          },
+          {
+            "path": "fwa2013313115151.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+            "score": 0.17329399287700653,
+            "true_label_score": 0.025820670649409294,
+            "top5": [
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Septoria_leaf_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "glyphosate.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.29126718640327454,
+            "true_label_score": 0.0034351705107837915,
+            "top5": [
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Peach___Bacterial_spot",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Late_blight"
+            ]
+          },
+          {
+            "path": "image.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.3025362491607666,
+            "true_label_score": 0.020412759855389595,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Pepper,_bell___healthy",
+              "Apple___healthy",
+              "Tomato___Early_blight",
+              "Orange___Haunglongbing_(Citrus_greening)"
+            ]
+          },
+          {
+            "path": "late_blight_tomato_leaf_spore1x1200.jpg",
+            "truth": "Tomato___Late_blight",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.11394034326076508,
+            "true_label_score": 0.08184260129928589,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Bacterial_spot",
+              "Tomato___Late_blight",
+              "Soybean___healthy"
+            ]
+          },
+          {
+            "path": "main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+            "truth": "Tomato___healthy",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "score": 0.28396332263946533,
+            "true_label_score": 0.014298629947006702,
+            "top5": [
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Leaf_Mold",
+              "Tomato___Spider_mites Two-spotted_spider_mite"
+            ]
+          },
+          {
+            "path": "sept4disease-019.jpg",
+            "truth": "Tomato___Septoria_leaf_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.6227945685386658,
+            "true_label_score": 0.014377521350979805,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Strawberry___Leaf_scorch",
+              "Potato___Early_blight",
+              "Apple___Apple_scab",
+              "Tomato___Bacterial_spot"
+            ]
+          },
+          {
+            "path": "tomato_V8.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Peach___Bacterial_spot",
+            "score": 0.31279510259628296,
+            "true_label_score": 0.03815241530537605,
+            "top5": [
+              "Peach___Bacterial_spot",
+              "Orange___Haunglongbing_(Citrus_greening)",
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "tomato_bacterial-speck_01_zoom.jpg",
+            "truth": "Tomato___Bacterial_spot",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Septoria_leaf_spot",
+            "score": 0.08693723380565643,
+            "true_label_score": 0.05118227005004883,
+            "top5": [
+              "Tomato___Septoria_leaf_spot",
+              "Tomato___Early_blight",
+              "Grape___Esca_(Black_Measles)",
+              "Tomato___Late_blight",
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)"
+            ]
+          },
+          {
+            "path": "tomato_early-blight_01_zoom.jpg",
+            "truth": "Tomato___Early_blight",
+            "route": "leaf_crop",
+            "predicted": "Cherry_(including_sour)___Powdery_mildew",
+            "score": 0.264458566904068,
+            "true_label_score": 0.11761480569839478,
+            "top5": [
+              "Cherry_(including_sour)___Powdery_mildew",
+              "Tomato___Early_blight",
+              "Pepper,_bell___Bacterial_spot",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Tomato___Leaf_Mold"
+            ]
+          },
+          {
+            "path": "tylcv-seminar-1-638.jpg",
+            "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "route": "leaf_crop",
+            "predicted": "Tomato___Early_blight",
+            "score": 0.2866460084915161,
+            "true_label_score": 0.08041901886463165,
+            "top5": [
+              "Tomato___Early_blight",
+              "Tomato___Late_blight",
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "Pepper,_bell___healthy",
+              "Cherry_(including_sour)___Powdery_mildew"
+            ]
+          }
+        ]
+      },
+      "paired_predictions": [
+        {
+          "path": "%2320+Bacterial+Spot+and+Speck.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.05224943161010742,
+          "leaf_truth_score": 0.008661236613988876,
+          "truth_score_change": -0.043588194996118546
+        },
+        {
+          "path": "0.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "whole_truth_score": 0.006474358029663563,
+          "leaf_truth_score": 0.13491788506507874,
+          "truth_score_change": 0.12844352703541517
+        },
+        {
+          "path": "039b47d574bc4bb8a14259a1cd96a741.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Tomato___Early_blight",
+          "whole_truth_score": 0.30756545066833496,
+          "leaf_truth_score": 0.313449501991272,
+          "truth_score_change": 0.005884051322937012
+        },
+        {
+          "path": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.06518017500638962,
+          "leaf_truth_score": 0.016313225030899048,
+          "truth_score_change": -0.04886694997549057
+        },
+        {
+          "path": "100983448.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.08877813071012497,
+          "leaf_truth_score": 0.11198678612709045,
+          "truth_score_change": 0.023208655416965485
+        },
+        {
+          "path": "11-40580_5.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "whole_truth_score": 0.08450710028409958,
+          "leaf_truth_score": 0.20129160583019257,
+          "truth_score_change": 0.11678450554609299
+        },
+        {
+          "path": "110822-206-Tomato-blight.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Tomato___Late_blight",
+          "whole_truth_score": 0.1309678554534912,
+          "leaf_truth_score": 0.286537766456604,
+          "truth_score_change": 0.1555699110031128
+        },
+        {
+          "path": "1234080-Early-Blight.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Pepper,_bell___healthy",
+          "whole_truth_score": 0.04155823960900307,
+          "leaf_truth_score": 0.057671211659908295,
+          "truth_score_change": 0.016112972050905228
+        },
+        {
+          "path": "1684.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Pepper,_bell___healthy",
+          "whole_truth_score": 0.0071474709548056126,
+          "leaf_truth_score": 0.023272858932614326,
+          "truth_score_change": 0.016125387977808714
+        },
+        {
+          "path": "17fc47.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.003516777651384473,
+          "leaf_truth_score": 0.009852934628725052,
+          "truth_score_change": 0.006336156977340579
+        },
+        {
+          "path": "18c.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.24172046780586243,
+          "leaf_truth_score": 0.01252676546573639,
+          "truth_score_change": -0.22919370234012604
+        },
+        {
+          "path": "2013-08-20-06.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.0015011763898655772,
+          "leaf_truth_score": 0.0030830830801278353,
+          "truth_score_change": 0.001581906690262258
+        },
+        {
+          "path": "2STEM.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Peach___Bacterial_spot",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.06381617486476898,
+          "leaf_truth_score": 0.10127400606870651,
+          "truth_score_change": 0.03745783120393753
+        },
+        {
+          "path": "2septoria-tomato.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "leaf_first": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "whole_truth_score": 0.060885582119226456,
+          "leaf_truth_score": 0.17761318385601044,
+          "truth_score_change": 0.11672760173678398
+        },
+        {
+          "path": "49%20Leafmold%20Bottom.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Bacterial_spot",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.06461526453495026,
+          "leaf_truth_score": 0.0018869424238801003,
+          "truth_score_change": -0.06272832211107016
+        },
+        {
+          "path": "50%20Leafmold%20Top.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Spider_mites Two-spotted_spider_mite",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.051516398787498474,
+          "leaf_truth_score": 0.0032995191868394613,
+          "truth_score_change": -0.04821687960065901
+        },
+        {
+          "path": "55830b60a7cf2.image.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Peach___Bacterial_spot",
+          "leaf_first": "Apple___Cedar_apple_rust",
+          "whole_truth_score": 0.012433476746082306,
+          "leaf_truth_score": 0.040535666048526764,
+          "truth_score_change": 0.028102189302444458
+        },
+        {
+          "path": "6134794031202304.jpeg.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Tomato___Septoria_leaf_spot",
+          "whole_truth_score": 0.018535733222961426,
+          "leaf_truth_score": 0.28273361921310425,
+          "truth_score_change": 0.2641978859901428
+        },
+        {
+          "path": "636227737977191231-septoria-leaf-spot-VT.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.040455494076013565,
+          "leaf_truth_score": 0.01831284910440445,
+          "truth_score_change": -0.022142644971609116
+        },
+        {
+          "path": "636368370164094909-late-blight-15-.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.20303188264369965,
+          "leaf_truth_score": 0.06262385845184326,
+          "truth_score_change": -0.14040802419185638
+        },
+        {
+          "path": "6447731_orig.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.030569927766919136,
+          "leaf_truth_score": 0.007397758308798075,
+          "truth_score_change": -0.02317216945812106
+        },
+        {
+          "path": "7-17-Photo3_Septoria-MARY.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.036042891442775726,
+          "leaf_truth_score": 0.01500379666686058,
+          "truth_score_change": -0.021039094775915146
+        },
+        {
+          "path": "70.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.040094103664159775,
+          "leaf_truth_score": 0.011536938138306141,
+          "truth_score_change": -0.028557165525853634
+        },
+        {
+          "path": "8226402877_9abf151b5b_b.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "whole_truth_score": 0.005942885298281908,
+          "leaf_truth_score": 0.5094774961471558,
+          "truth_score_change": 0.5035346108488739
+        },
+        {
+          "path": "90e2c0.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Cedar_apple_rust",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.008918263018131256,
+          "leaf_truth_score": 0.008103420957922935,
+          "truth_score_change": -0.0008148420602083206
+        },
+        {
+          "path": "BIGSD.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Tomato___Early_blight",
+          "whole_truth_score": 0.0036920723505318165,
+          "leaf_truth_score": 0.006829926744103432,
+          "truth_score_change": 0.0031378543935716152
+        },
+        {
+          "path": "Bacterial_spots563.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Pepper,_bell___healthy",
+          "leaf_first": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "whole_truth_score": 0.02572500891983509,
+          "leaf_truth_score": 0.006517381872981787,
+          "truth_score_change": -0.019207627046853304
+        },
+        {
+          "path": "DSCN1015.JPG.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "leaf_first": "Pepper,_bell___healthy",
+          "whole_truth_score": 0.0055671376176178455,
+          "leaf_truth_score": 0.0032198550179600716,
+          "truth_score_change": -0.002347282599657774
+        },
+        {
+          "path": "E%29Tomato-late-blight-foliar.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.02773253247141838,
+          "leaf_truth_score": 0.06255840510129929,
+          "truth_score_change": 0.034825872629880905
+        },
+        {
+          "path": "IMG_1246.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Blueberry___healthy",
+          "leaf_first": "Blueberry___healthy",
+          "whole_truth_score": 0.01404302753508091,
+          "leaf_truth_score": 0.0034036785364151,
+          "truth_score_change": -0.01063934899866581
+        },
+        {
+          "path": "IMG_5808.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.0402984544634819,
+          "leaf_truth_score": 0.01084104087203741,
+          "truth_score_change": -0.029457413591444492
+        },
+        {
+          "path": "LateBlt09_06.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Potato___Late_blight",
+          "whole_truth_score": 0.1957303285598755,
+          "leaf_truth_score": 0.03991679847240448,
+          "truth_score_change": -0.155813530087471
+        },
+        {
+          "path": "RARZ4.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.05213817581534386,
+          "leaf_truth_score": 0.015104684047400951,
+          "truth_score_change": -0.037033491767942905
+        },
+        {
+          "path": "Shoemaker_7068.JPG.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Cedar_apple_rust",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.07264845073223114,
+          "leaf_truth_score": 0.03511243313550949,
+          "truth_score_change": -0.03753601759672165
+        },
+        {
+          "path": "Tom_Bact3.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.028480058535933495,
+          "leaf_truth_score": 0.0017493724590167403,
+          "truth_score_change": -0.026730686076916754
+        },
+        {
+          "path": "Tom_Bact7.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.017021186649799347,
+          "leaf_truth_score": 0.001380837638862431,
+          "truth_score_change": -0.015640349010936916
+        },
+        {
+          "path": "Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Tomato___Early_blight",
+          "whole_truth_score": 0.022640855982899666,
+          "leaf_truth_score": 0.02689492516219616,
+          "truth_score_change": 0.0042540691792964935
+        },
+        {
+          "path": "Tomato59.JPG.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.0011960749980062246,
+          "leaf_truth_score": 0.0034613560419529676,
+          "truth_score_change": 0.002265281043946743
+        },
+        {
+          "path": "Tomato_leaf.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.00360942748375237,
+          "leaf_truth_score": 0.00032430747523903847,
+          "truth_score_change": -0.0032851200085133314
+        },
+        {
+          "path": "bact-spot-fig-1.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "leaf_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "whole_truth_score": 0.05177096650004387,
+          "leaf_truth_score": 0.017796669155359268,
+          "truth_score_change": -0.0339742973446846
+        },
+        {
+          "path": "black_leaf_mold_in_zina_tina.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.03410675749182701,
+          "leaf_truth_score": 0.04085526615381241,
+          "truth_score_change": 0.006748508661985397
+        },
+        {
+          "path": "bugs-and-blight-061.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.06212162226438522,
+          "leaf_truth_score": 0.07072020322084427,
+          "truth_score_change": 0.008598580956459045
+        },
+        {
+          "path": "dsc_8148cs.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.304323673248291,
+          "leaf_truth_score": 0.015346769243478775,
+          "truth_score_change": -0.28897690400481224
+        },
+        {
+          "path": "dscn3175.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Peach___Bacterial_spot",
+          "leaf_first": "Apple___Cedar_apple_rust",
+          "whole_truth_score": 0.13083747029304504,
+          "leaf_truth_score": 0.09076973795890808,
+          "truth_score_change": -0.04006773233413696
+        },
+        {
+          "path": "dscn6689.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Tomato___Early_blight",
+          "whole_truth_score": 0.0063637602142989635,
+          "leaf_truth_score": 0.030814483761787415,
+          "truth_score_change": 0.02445072354748845
+        },
+        {
+          "path": "early-blight-septoria-ls-fig-3.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Apple___Apple_scab",
+          "whole_truth_score": 0.040800463408231735,
+          "leaf_truth_score": 0.04211084544658661,
+          "truth_score_change": 0.0013103820383548737
+        },
+        {
+          "path": "early_blight1-150x150.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Peach___Bacterial_spot",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.03704238682985306,
+          "leaf_truth_score": 0.0688496083021164,
+          "truth_score_change": 0.031807221472263336
+        },
+        {
+          "path": "earlyblight21_.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Black_rot",
+          "leaf_first": "Tomato___Late_blight",
+          "whole_truth_score": 0.04155009612441063,
+          "leaf_truth_score": 0.1536099910736084,
+          "truth_score_change": 0.11205989494919777
+        },
+        {
+          "path": "fungus-univ-of-minnesoeta.jpg",
+          "truth": "Tomato___Leaf_Mold",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Late_blight",
+          "leaf_first": "Pepper,_bell___healthy",
+          "whole_truth_score": 0.03657194972038269,
+          "leaf_truth_score": 0.09268602728843689,
+          "truth_score_change": 0.0561140775680542
+        },
+        {
+          "path": "fwa2013313115151.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Cherry_(including_sour)___Powdery_mildew",
+          "whole_truth_score": 0.005462130066007376,
+          "leaf_truth_score": 0.01783529482781887,
+          "truth_score_change": 0.012373164761811495
+        },
+        {
+          "path": "glyphosate.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Cherry_(including_sour)___Powdery_mildew",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.006514270789921284,
+          "leaf_truth_score": 0.000710233929567039,
+          "truth_score_change": -0.005804036860354245
+        },
+        {
+          "path": "image.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Orange___Haunglongbing_(Citrus_greening)",
+          "leaf_first": "Pepper,_bell___healthy",
+          "whole_truth_score": 0.024124564602971077,
+          "leaf_truth_score": 0.06560099124908447,
+          "truth_score_change": 0.041476426646113396
+        },
+        {
+          "path": "late_blight_tomato_leaf_spore1x1200.jpg",
+          "truth": "Tomato___Late_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Bacterial_spot",
+          "leaf_first": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "whole_truth_score": 0.10418768972158432,
+          "leaf_truth_score": 0.04640604183077812,
+          "truth_score_change": -0.0577816478908062
+        },
+        {
+          "path": "main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+          "truth": "Tomato___healthy",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "whole_truth_score": 0.013623891398310661,
+          "leaf_truth_score": 0.01630842685699463,
+          "truth_score_change": 0.0026845354586839676
+        },
+        {
+          "path": "sept4disease-019.jpg",
+          "truth": "Tomato___Septoria_leaf_spot",
+          "route": "leaf_crop",
+          "whole_first": "Peach___Bacterial_spot",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.03215109184384346,
+          "leaf_truth_score": 0.02767019160091877,
+          "truth_score_change": -0.00448090024292469
+        },
+        {
+          "path": "tomato_V8.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Leaf_Mold",
+          "leaf_first": "Tomato___Septoria_leaf_spot",
+          "whole_truth_score": 0.09072856605052948,
+          "leaf_truth_score": 0.10300348699092865,
+          "truth_score_change": 0.01227492094039917
+        },
+        {
+          "path": "tomato_bacterial-speck_01_zoom.jpg",
+          "truth": "Tomato___Bacterial_spot",
+          "route": "leaf_crop",
+          "whole_first": "Apple___Apple_scab",
+          "leaf_first": "Tomato___Early_blight",
+          "whole_truth_score": 0.06516630947589874,
+          "leaf_truth_score": 0.027365518733859062,
+          "truth_score_change": -0.03780079074203968
+        },
+        {
+          "path": "tomato_early-blight_01_zoom.jpg",
+          "truth": "Tomato___Early_blight",
+          "route": "leaf_crop",
+          "whole_first": "Tomato___Early_blight",
+          "leaf_first": "Peach___Bacterial_spot",
+          "whole_truth_score": 0.17116500437259674,
+          "leaf_truth_score": 0.025508422404527664,
+          "truth_score_change": -0.14565658196806908
+        },
+        {
+          "path": "tylcv-seminar-1-638.jpg",
+          "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "route": "leaf_crop",
+          "whole_first": "Grape___Esca_(Black_Measles)",
+          "leaf_first": "Grape___Esca_(Black_Measles)",
+          "whole_truth_score": 0.02951641194522381,
+          "leaf_truth_score": 0.0776103213429451,
+          "truth_score_change": 0.04809390939772129
+        }
+      ],
+      "changed": {
+        "wrong_to_correct": 4,
+        "correct_to_wrong": 4
+      }
+    }
+  },
+  "first_box_iou_at_least_0.50": 9,
+  "localization_rows": [
+    {
+      "path": "%2320+Bacterial+Spot+and+Speck.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        202,
+        162,
+        422,
+        422
+      ],
+      "route": "leaf_crop",
+      "iou": 0.48711943793911006
+    },
+    {
+      "path": "0.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        234,
+        111,
+        435,
+        269
+      ],
+      "route": "leaf_crop",
+      "iou": 0.5526166635178538
+    },
+    {
+      "path": "039b47d574bc4bb8a14259a1cd96a741.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        292,
+        146,
+        518,
+        389
+      ],
+      "route": "leaf_crop",
+      "iou": 0.49388633473540056
+    },
+    {
+      "path": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        162,
+        175,
+        206,
+        263
+      ],
+      "route": "leaf_crop",
+      "iou": 0.06610328638497652
+    },
+    {
+      "path": "100983448.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        158,
+        187,
+        328,
+        324
+      ],
+      "route": "leaf_crop",
+      "iou": 0.15900649953574744
+    },
+    {
+      "path": "11-40580_5.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        101,
+        125,
+        204,
+        191
+      ],
+      "route": "leaf_crop",
+      "iou": 0.44567433731430234
+    },
+    {
+      "path": "110822-206-Tomato-blight.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        43,
+        243,
+        559,
+        432
+      ],
+      "route": "leaf_crop",
+      "iou": 0.33206049875205323
+    },
+    {
+      "path": "1234080-Early-Blight.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        296,
+        362,
+        564,
+        682
+      ],
+      "route": "leaf_crop",
+      "iou": 0.2675945807856325
+    },
+    {
+      "path": "1684.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        171,
+        240,
+        320,
+        437
+      ],
+      "route": "leaf_crop",
+      "iou": 0.45523310517868015
+    },
+    {
+      "path": "17fc47.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        403,
+        248,
+        563,
+        563
+      ],
+      "route": "leaf_crop",
+      "iou": 0.7258730158730159
+    },
+    {
+      "path": "18c.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        112,
+        190,
+        204,
+        234
+      ],
+      "route": "leaf_crop",
+      "iou": 0.05708081278113852
+    },
+    {
+      "path": "2013-08-20-06.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        350,
+        238,
+        650,
+        742
+      ],
+      "route": "leaf_crop",
+      "iou": 0.7216412875867386
+    },
+    {
+      "path": "2STEM.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        108,
+        140,
+        329,
+        365
+      ],
+      "route": "leaf_crop",
+      "iou": 0.27739657249966526
+    },
+    {
+      "path": "2septoria-tomato.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        189,
+        88,
+        374,
+        289
+      ],
+      "route": "leaf_crop",
+      "iou": 0.7361406493690628
+    },
+    {
+      "path": "49%20Leafmold%20Bottom.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        60,
+        77,
+        119,
+        101
+      ],
+      "route": "leaf_crop",
+      "iou": 0.05720749838396897
+    },
+    {
+      "path": "50%20Leafmold%20Top.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        92,
+        62,
+        132,
+        102
+      ],
+      "route": "leaf_crop",
+      "iou": 0.053027541179199944
+    },
+    {
+      "path": "55830b60a7cf2.image.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        575,
+        400,
+        920,
+        888
+      ],
+      "route": "leaf_crop",
+      "iou": 0.20845587902590879
+    },
+    {
+      "path": "6134794031202304.jpeg.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        229,
+        410,
+        496,
+        535
+      ],
+      "route": "leaf_crop",
+      "iou": 0.11054661774390817
+    },
+    {
+      "path": "636227737977191231-septoria-leaf-spot-VT.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        281,
+        173,
+        367,
+        265
+      ],
+      "route": "leaf_crop",
+      "iou": 0.051014749916823775
+    },
+    {
+      "path": "636368370164094909-late-blight-15-.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        162,
+        191,
+        349,
+        255
+      ],
+      "route": "leaf_crop",
+      "iou": 0.14203655352480418
+    },
+    {
+      "path": "6447731_orig.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        217,
+        69,
+        365,
+        143
+      ],
+      "route": "leaf_crop",
+      "iou": 0.08115838928163858
+    },
+    {
+      "path": "7-17-Photo3_Septoria-MARY.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        254,
+        109,
+        368,
+        209
+      ],
+      "route": "leaf_crop",
+      "iou": 0.1770956316410862
+    },
+    {
+      "path": "70.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        131,
+        128,
+        232,
+        346
+      ],
+      "route": "leaf_crop",
+      "iou": 0.18086827945948167
+    },
+    {
+      "path": "8226402877_9abf151b5b_b.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        488,
+        488,
+        619,
+        643
+      ],
+      "route": "leaf_crop",
+      "iou": 0.8429135209334249
+    },
+    {
+      "path": "90e2c0.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        490,
+        392,
+        670,
+        611
+      ],
+      "route": "leaf_crop",
+      "iou": 0.06552733547103383
+    },
+    {
+      "path": "BIGSD.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        379,
+        114,
+        427,
+        164
+      ],
+      "route": "leaf_crop",
+      "iou": 0.03455964325529543
+    },
+    {
+      "path": "Bacterial_spots563.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        331,
+        192,
+        583,
+        475
+      ],
+      "route": "leaf_crop",
+      "iou": 0.20995363214837712
+    },
+    {
+      "path": "DSCN1015.JPG.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        492,
+        175,
+        1142,
+        675
+      ],
+      "route": "leaf_crop",
+      "iou": 0.40878708305301764
+    },
+    {
+      "path": "E%29Tomato-late-blight-foliar.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        311,
+        132,
+        400,
+        300
+      ],
+      "route": "leaf_crop",
+      "iou": 0.5712082982898794
+    },
+    {
+      "path": "IMG_1246.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        1158,
+        0,
+        1600,
+        183
+      ],
+      "route": "leaf_crop",
+      "iou": 0.0
+    },
+    {
+      "path": "IMG_5808.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        729,
+        781,
+        1594,
+        2052
+      ],
+      "route": "leaf_crop",
+      "iou": 0.044746508680448806
+    },
+    {
+      "path": "LateBlt09_06.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        180,
+        147,
+        258,
+        268
+      ],
+      "route": "leaf_crop",
+      "iou": 0.2835255948089402
+    },
+    {
+      "path": "RARZ4.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        2797,
+        1094,
+        4438,
+        3953
+      ],
+      "route": "leaf_crop",
+      "iou": 0.15880189759654398
+    },
+    {
+      "path": "Shoemaker_7068.JPG.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        78,
+        97,
+        184,
+        167
+      ],
+      "route": "leaf_crop",
+      "iou": 0.040838138794989064
+    },
+    {
+      "path": "Tom_Bact3.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        185,
+        29,
+        350,
+        177
+      ],
+      "route": "leaf_crop",
+      "iou": 0.0
+    },
+    {
+      "path": "Tom_Bact7.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        138,
+        128,
+        220,
+        184
+      ],
+      "route": "leaf_crop",
+      "iou": 0.14333808105658422
+    },
+    {
+      "path": "Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        61,
+        95,
+        212,
+        160
+      ],
+      "route": "leaf_crop",
+      "iou": 0.10913073450599302
+    },
+    {
+      "path": "Tomato59.JPG.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        1125,
+        196,
+        1454,
+        738
+      ],
+      "route": "leaf_crop",
+      "iou": 0.3471065405540413
+    },
+    {
+      "path": "Tomato_leaf.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        374,
+        519,
+        614,
+        1228
+      ],
+      "route": "leaf_crop",
+      "iou": 0.038936896416322746
+    },
+    {
+      "path": "bact-spot-fig-1.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        281,
+        313,
+        977,
+        606
+      ],
+      "route": "leaf_crop",
+      "iou": 0.3702097595439374
+    },
+    {
+      "path": "black_leaf_mold_in_zina_tina.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        188,
+        211,
+        607,
+        530
+      ],
+      "route": "leaf_crop",
+      "iou": 0.424716843391085
+    },
+    {
+      "path": "bugs-and-blight-061.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        1368,
+        745,
+        1751,
+        1382
+      ],
+      "route": "leaf_crop",
+      "iou": 0.7699685618372676
+    },
+    {
+      "path": "dsc_8148cs.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        365,
+        524,
+        710,
+        689
+      ],
+      "route": "leaf_crop",
+      "iou": 0.038059713467355226
+    },
+    {
+      "path": "dscn3175.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        1472,
+        608,
+        1964,
+        1701
+      ],
+      "route": "leaf_crop",
+      "iou": 0.14014910816263687
+    },
+    {
+      "path": "dscn6689.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        147,
+        349,
+        459,
+        552
+      ],
+      "route": "leaf_crop",
+      "iou": 0.1389953255645533
+    },
+    {
+      "path": "early-blight-septoria-ls-fig-3.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        637,
+        488,
+        953,
+        1062
+      ],
+      "route": "leaf_crop",
+      "iou": 0.2234806280070904
+    },
+    {
+      "path": "early_blight1-150x150.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        48,
+        56,
+        95,
+        77
+      ],
+      "route": "leaf_crop",
+      "iou": 0.04835154068485769
+    },
+    {
+      "path": "earlyblight21_.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        686,
+        627,
+        1213,
+        1592
+      ],
+      "route": "leaf_crop",
+      "iou": 0.3207080070837635
+    },
+    {
+      "path": "fungus-univ-of-minnesoeta.jpg",
+      "truth": "Tomato___Leaf_Mold",
+      "auto_box": [
+        327,
+        379,
+        673,
+        600
+      ],
+      "route": "leaf_crop",
+      "iou": 0.1717341734820857
+    },
+    {
+      "path": "fwa2013313115151.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        23,
+        97,
+        91,
+        141
+      ],
+      "route": "leaf_crop",
+      "iou": 0.0
+    },
+    {
+      "path": "glyphosate.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        318,
+        179,
+        412,
+        241
+      ],
+      "route": "leaf_crop",
+      "iou": 0.0
+    },
+    {
+      "path": "image.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        264,
+        134,
+        371,
+        256
+      ],
+      "route": "leaf_crop",
+      "iou": 0.08470572967360976
+    },
+    {
+      "path": "late_blight_tomato_leaf_spore1x1200.jpg",
+      "truth": "Tomato___Late_blight",
+      "auto_box": [
+        562,
+        304,
+        1200,
+        858
+      ],
+      "route": "leaf_crop",
+      "iou": 0.8324926276579233
+    },
+    {
+      "path": "main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+      "truth": "Tomato___healthy",
+      "auto_box": [
+        80,
+        130,
+        401,
+        363
+      ],
+      "route": "leaf_crop",
+      "iou": 0.7305787545787545
+    },
+    {
+      "path": "sept4disease-019.jpg",
+      "truth": "Tomato___Septoria_leaf_spot",
+      "auto_box": [
+        555,
+        769,
+        922,
+        1325
+      ],
+      "route": "leaf_crop",
+      "iou": 0.09485461192037219
+    },
+    {
+      "path": "tomato_V8.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        103,
+        91,
+        328,
+        230
+      ],
+      "route": "leaf_crop",
+      "iou": 0.47306059891535013
+    },
+    {
+      "path": "tomato_bacterial-speck_01_zoom.jpg",
+      "truth": "Tomato___Bacterial_spot",
+      "auto_box": [
+        398,
+        305,
+        572,
+        511
+      ],
+      "route": "leaf_crop",
+      "iou": 0.07984104850960703
+    },
+    {
+      "path": "tomato_early-blight_01_zoom.jpg",
+      "truth": "Tomato___Early_blight",
+      "auto_box": [
+        54,
+        144,
+        106,
+        268
+      ],
+      "route": "leaf_crop",
+      "iou": 0.23489188689706153
+    },
+    {
+      "path": "tylcv-seminar-1-638.jpg",
+      "truth": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "auto_box": [
+        405,
+        156,
+        633,
+        472
+      ],
+      "route": "leaf_crop",
+      "iou": 0.12290417499444814
+    }
+  ]
+}

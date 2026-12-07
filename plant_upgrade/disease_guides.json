@@ -1,0 +1,594 @@
+{
+  "Apple___Apple_scab": {
+    "name_ko": "사과 검은별무늬병 (Apple scab)",
+    "symptoms": [
+      "잎에 가장자리가 깃털처럼 불규칙한 올리브색~갈색 반점이 생기고, 시간이 지나면 짙은 갈색~검은색이 된다.",
+      "과실에 갈색의 도드라진 코르크 같은 반점이 생기고, 심하면 기형이 되거나 갈라진다."
+    ],
+    "causes": [
+      "곰팡이(Venturia inaequalis)가 원인이다.",
+      "땅에 떨어진 감염 잎에서 겨울을 나고 봄비 때 다시 퍼진다."
+    ],
+    "management": [
+      "가을에 떨어진 잎과 과실을 모아 치운다.",
+      "약제가 필요하면 사과에 등록된 살균제를 제품 라벨대로 쓰고, 지역 농업기술센터의 안내를 따른다."
+    ],
+    "prevention": [
+      "저항성 품종을 심는다.",
+      "가지치기로 통풍을 좋게 해 잎이 빨리 마르게 한다."
+    ],
+    "sources": [
+      "https://apps.extension.umn.edu/garden/diagnose/plant/fruit/apple/leavesspots.html",
+      "https://extension.unh.edu/resource/apple-scab-fact-sheet",
+      "https://sanweb.lib.msu.edu/DMC/Ag.%20Ext.%202007-Chelsie/PDF/e1439-1981.pdf"
+    ]
+  },
+  "Apple___Black_rot": {
+    "name_ko": "사과 검은썩음병 (Black rot)",
+    "symptoms": [
+      "잎에 개구리 눈처럼 보이는 둥근 반점(frogeye leaf spot)이 생긴다.",
+      "과실이 썩고, 가지에는 궤양이 생길 수 있다."
+    ],
+    "causes": [
+      "곰팡이(Botryosphaeria obtusa)가 원인이다.",
+      "바람과 곤충으로 퍼진다."
+    ],
+    "management": [
+      "죽은 가지, 궤양, 말라붙은 과실을 제거해 전염원을 줄인다.",
+      "검은별무늬병 예방 방제를 하면 함께 억제되는 경우가 많다. 약제는 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "과수원 위생 관리(병든 조직 제거)를 꾸준히 한다."
+    ],
+    "sources": [
+      "https://extension.wvu.edu/files/d/7630f5af-2f89-489d-a411-fc5410982ced/black-rot-disease-in-apples.pdf",
+      "https://blogs.cornell.edu/applevarietydatabase/apple-disease-fact-sheet"
+    ]
+  },
+  "Apple___Cedar_apple_rust": {
+    "name_ko": "사과 붉은별무늬병 (Cedar apple rust)",
+    "symptoms": [
+      "꽃이 핀 뒤 잎 윗면에 옅은 노란 반점이 생기고, 점점 커지며 밝은 주황색이 된다.",
+      "잎 뒷면에 포자를 만드는 돌기가 생기고, 감염된 과실은 작고 기형이 되며 일찍 떨어질 수 있다."
+    ],
+    "causes": [
+      "곰팡이(Gymnosporangium juniperi-virginianae)가 사과와 향나무류(Eastern red cedar)를 번갈아 감염한다.",
+      "봄에 향나무의 혹에서 나온 포자가 사과로 옮겨간다."
+    ],
+    "management": [
+      "과수원 주변의 감수성 향나무를 제거하면 전염원이 줄어든다.",
+      "약제가 필요하면 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "저항성 품종을 심는다. 골든 딜리셔스처럼 감수성이 큰 품종은 향나무 근처에 심지 않는다."
+    ],
+    "sources": [
+      "https://webarchive.library.unt.edu/eot2008/20090116011333/http:/ohioline.osu.edu/hyg-fact/3000/pdf/HYG_3024_08.pdf",
+      "https://extension.umaine.edu/fruit/?p=11",
+      "https://ncat.org/publication/apple-diseases-id-sheet/"
+    ]
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "name_ko": "체리 흰가루병 (Powdery mildew)",
+    "symptoms": [
+      "잎 양면에 흰색~회색의 가루 같은 곰팡이가 퍼진다.",
+      "잎이 뒤틀리거나 노랗게 변해 떨어질 수 있다."
+    ],
+    "causes": [
+      "곰팡이(Podosphaera clandestina)가 원인이며, 살아있는 식물 조직에서만 자란다.",
+      "적당한 온도와 그늘에서 잘 생기고, 잎이 젖지 않아도 감염될 수 있다."
+    ],
+    "management": [
+      "필요할 때만 체리에 등록된 살균제를 라벨대로 쓴다."
+    ],
+    "prevention": [
+      "감수성이 큰 품종(Bing, Rainier 등)을 피한다.",
+      "햇빛과 통풍이 잘 들게 관리한다."
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/home-and-landscape/powdery-mildew-on-fruits-and-berries/",
+      "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7494.html"
+    ]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot_Gray_leaf_spot": {
+    "name_ko": "옥수수 회색잎반점병 (Gray leaf spot)",
+    "symptoms": [
+      "초기에는 옅은 물빛 테두리가 있는 노란색~황갈색 반점이 생긴다.",
+      "다 자란 병반은 갈색~회색의 직사각형이고 잎맥 사이에 갇힌 모양이다."
+    ],
+    "causes": [
+      "곰팡이(Cercospora zeae-maydis)가 원인이며, 지난해 옥수수 잔재물에서 겨울을 난다.",
+      "따뜻하고(약 21~32°C) 잎이 오래 젖어 있는 고습 조건에서 심해진다."
+    ],
+    "management": [
+      "잔재물 관리(경운), 저항성 품종, 필요시 살균제로 관리한다.",
+      "살균제는 병 이력, 품종, 경제성을 따져서 결정한다."
+    ],
+    "prevention": [
+      "옥수수 연작을 피하고 윤작한다.",
+      "저항성 품종을 고른다."
+    ],
+    "sources": [
+      "https://extensionpubs.unl.edu/publication/g1902/html/view",
+      "https://corn.aae.wisc.edu/Management/pdfs/A3879-02.pdf",
+      "https://extensionpubs.unl.edu/publication/ec1909/pdf/view/ec1909-2016.pdf"
+    ]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "name_ko": "옥수수 녹병 (Common rust)",
+    "symptoms": [
+      "잎 양면에 적갈색~갈색 가루를 가진 작은 돌기(포자퇴)가 터져 나온다."
+    ],
+    "causes": [
+      "곰팡이(Puccinia sorghi)가 원인이다.",
+      "서늘한 온도(약 16~25°C)에서 잘 생기고, 포자가 바람을 타고 먼 곳에서 날아온다."
+    ],
+    "management": [
+      "대부분 저항성 품종으로 관리한다. 살균제는 고가 옥수수(단옥수수, 종자용)에서만 경제적인 경우가 많다."
+    ],
+    "prevention": [
+      "저항성 품종을 심는다."
+    ],
+    "sources": [
+      "https://corn.aae.wisc.edu/Management/pdfs/A3879-02.pdf",
+      "https://extensionpubs.unl.edu/publication/ec1909/pdf/view/ec1909-2016.pdf"
+    ]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "name_ko": "옥수수 그을음무늬병 (Northern leaf blight)",
+    "symptoms": [
+      "길이 약 2.5~15cm의 시가 모양 회녹색~황갈색 병반이 생긴다.",
+      "심하면 잎 전체가 서리 맞은 것처럼 마른다."
+    ],
+    "causes": [
+      "곰팡이(Exserohilum turcicum)가 원인이며, 잔재물에서 겨울을 나고 포자가 바람에 실려 퍼진다.",
+      "온화한 온도(약 18~27°C)가 오래 이어지고 습할 때 심해진다."
+    ],
+    "management": [
+      "저항성 품종, 윤작, 잔재물 관리로 관리하고, 필요시 살균제를 라벨대로 쓴다."
+    ],
+    "prevention": [
+      "옥수수 연작을 피한다.",
+      "저항성 품종을 고른다."
+    ],
+    "sources": [
+      "https://corn.aae.wisc.edu/Management/pdfs/A3879-02.pdf",
+      "https://extension.entm.purdue.edu/newsletters/pestandcrop/article/update-on-corn-diseases-in-indiana"
+    ]
+  },
+  "Grape___Black_rot": {
+    "name_ko": "포도 검은썩음병 (Black rot)",
+    "symptoms": [
+      "잎에 지름 1cm 남짓한 갈색 원형 반점이 생기고, 가장자리에 작은 검은 점(자실체)이 보인다.",
+      "과실이 갈색으로 변해 빠르게 쪼그라들고, 단단한 검은 미라가 된다."
+    ],
+    "causes": [
+      "곰팡이(Guignardia bidwellii)가 원인이다.",
+      "미라 과실과 가지에서 겨울을 나고, 봄비 때 포자가 퍼진다."
+    ],
+    "management": [
+      "감염된 과실, 미라, 병든 조직을 모두 제거한다.",
+      "초기 살균제 방제가 중요하며 약제는 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "전정, 솎기, 잡초 관리로 통풍을 좋게 해 빨리 마르게 한다."
+    ],
+    "sources": [
+      "https://fruitscout.ca.uky.edu/black-rot-grape",
+      "https://extension.okstate.edu/fact-sheets/black-rot-of-grapes"
+    ]
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "name_ko": "포도 에스카병 (Esca, Black measles)",
+    "symptoms": [
+      "잎맥 사이에 줄무늬가 생긴다(적포도는 짙은 빨강, 청포도는 노랑). 줄무늬는 말라서 죽는다.",
+      "여름(7~8월)에 많이 보이며, 급성형은 가지 전체가 갑자기 마른다."
+    ],
+    "causes": [
+      "목질부를 감염하는 여러 곰팡이(Phaeomoniella chlamydospora, Phaeoacremonium 등)가 함께 일으키는 '줄기 병'이다."
+    ],
+    "management": [
+      "잎 증상만으로 확진하기 어려워 전문가 진단을 받는다.",
+      "심하게 감염된 가지나 나무는 제거를 검토한다."
+    ],
+    "prevention": [
+      "건강한 묘목을 쓰고 전정 도구를 깨끗이 관리한다. 구체적 방법은 지역 포도 재배 지침을 따른다."
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/"
+    ]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "name_ko": "포도 갈색무늬병 (Isariopsis leaf spot)",
+    "symptoms": [
+      "지름 2~8mm의 원형 갈색~자갈색 반점이 생기고, 서로 합쳐진다.",
+      "심하면 잎이 마르고 일찍 떨어진다."
+    ],
+    "causes": [
+      "곰팡이(Pseudocercospora vitis)가 원인이다.",
+      "비가 많고 습한 환경에서 늘어난다."
+    ],
+    "management": [
+      "보통 피해가 크지 않으며, 다른 병 방제용 살균제 프로그램으로 대부분 관리된다."
+    ],
+    "prevention": [
+      "병든 잎을 치우고 통풍을 좋게 한다."
+    ],
+    "sources": [
+      "https://fruitscout.mgcafe.uky.edu/leaf-spots-grapes",
+      "https://ndrs.org.uk/article.php?id=010015"
+    ]
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "name_ko": "감귤 그린닝병 (Huanglongbing, HLB)",
+    "symptoms": [
+      "잎에 잎맥 기준 좌우가 비대칭인 얼룩(blotchy mottle), 노란 잎맥, 잎맥 코르크화가 나타난다.",
+      "과실이 작고 한쪽으로 찌그러지며, 꼭지 쪽부터 색이 드는 '색 역전'과 씨 발육 불량이 생긴다."
+    ],
+    "causes": [
+      "세균(Candidatus Liberibacter asiaticus)이 원인이다.",
+      "아시아 감귤나무이(Asian citrus psyllid)나 접목으로 전파된다."
+    ],
+    "management": [
+      "치료법이 없다. 의심되면 지역 농업기술센터나 검역 기관에 알린다.",
+      "매개충(나무이)을 관리하는 것이 핵심이다."
+    ],
+    "prevention": [
+      "검정받은 건강한 묘목을 쓴다.",
+      "기주 식물(오렌지자스민 등)을 발생 지역에서 옮기지 않는다."
+    ],
+    "sources": [
+      "https://journals.flvc.org/edis/article/download/115385/113683/164314",
+      "https://ask.ifas.ufl.edu/en/topics/citrus-greening",
+      "https://www.pestnet.org/fact_sheets/citrus_huanglongbing_greening_230.htm"
+    ]
+  },
+  "Peach___Bacterial_spot": {
+    "name_ko": "복숭아 세균구멍병 (Bacterial spot)",
+    "symptoms": [
+      "잎에 작고 각진 물에 젖은 듯한 반점이 생겨 적갈색~검은색이 되고, 가운데가 빠져 구멍이 난다.",
+      "과실에 움푹 팬 반점이나 갈라짐이 생기고, 가지에 궤양이 생긴다."
+    ],
+    "causes": [
+      "세균(Xanthomonas arboricola pv. pruni)이 원인이다.",
+      "가지 궤양에서 겨울을 나고, 봄에 바람 섞인 비로 퍼진다. 따뜻하고 습하며 바람 부는 날씨, 모래땅에서 심하다."
+    ],
+    "management": [
+      "방제는 치료가 아니라 예방 위주다. 약제는 라벨과 지역 안내를 따른다.",
+      "전정으로 통풍을 좋게 해 잎이 빨리 마르게 한다."
+    ],
+    "prevention": [
+      "저항성 품종을 고르는 것이 가장 좋은 방법이다.",
+      "과하거나 모자라지 않게 시비해 나무 세력을 유지한다."
+    ],
+    "sources": [
+      "https://www.canr.msu.edu/ipm/agriculture/fruit/bacterial_spot_of_peach_and_plum",
+      "https://www.aces.edu/blog/topics/crop-production/bacterial-spot-treatment-in-peaches/",
+      "https://yardandgarden.extension.iastate.edu/encyclopedia/bacterial-spot-stonefruit-trees"
+    ]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "name_ko": "고추(피망) 세균점무늬병 (Bacterial spot)",
+    "symptoms": [
+      "잎 뒷면에 작은 황록색 물에 젖은 반점이 생기고, 갈색으로 변하며 잎이 떨어진다.",
+      "과실에 사마귀나 딱지 같은 짙은 병반이 생긴다."
+    ],
+    "causes": [
+      "세균(Xanthomonas 속)이 원인이다.",
+      "감염된 종자와 모종으로 들어오고, 빗물이나 이슬 방울로 퍼진다."
+    ],
+    "management": [
+      "발생하면 방제가 어렵다. 병든 잔재물은 수확 후 바로 치운다.",
+      "약제 효과는 제한적이므로 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "무병 종자와 건강한 모종, 저항성 품종을 쓴다.",
+      "점적관수로 잎을 덜 적시고, 잎이 젖었을 때 작업하지 않는다."
+    ],
+    "sources": [
+      "https://ipm-cahnr.media.uconn.edu/wp-content/uploads/sites/3216/2022/12/2020bacterialleafspotonpeppertransplantsfs.pdf",
+      "https://open.clemson.edu/horticulture/3"
+    ]
+  },
+  "Potato___Early_blight": {
+    "name_ko": "감자 겹둥근무늬병 (Early blight)",
+    "symptoms": [
+      "오래된 잎부터 동심원(과녁 무늬)이 있는 갈색~검은 반점이 생기고, 잎맥에 막혀 각진 모양이 된다.",
+      "덩이줄기에 움푹 팬 짙은 병반이 생길 수 있다."
+    ],
+    "causes": [
+      "곰팡이(Alternaria solani)가 원인이며, 잔재물, 토양, 감염 덩이줄기에서 살아남는다.",
+      "젖음과 건조가 반복되는 날씨, 식물이 지치거나 성숙했을 때 심해진다."
+    ],
+    "management": [
+      "비기주 작물(곡류, 옥수수 등)과 윤작한다.",
+      "약제는 지역 감자 방제 지침과 라벨을 따른다."
+    ],
+    "prevention": [
+      "적정 시비로 식물 세력을 유지한다.",
+      "중도 저항성 품종을 고른다."
+    ],
+    "sources": [
+      "https://www.canr.msu.edu:443/psbp/resources/early-blight-bulletin.pdf",
+      "https://extension.umaine.edu/ipm/?p=4592"
+    ]
+  },
+  "Potato___Late_blight": {
+    "name_ko": "감자 역병 (Late blight)",
+    "symptoms": [
+      "아래 잎부터 작은 연녹색~짙은 녹색의 물에 젖은 반점이 생겨 빠르게 커진다.",
+      "습하면 흰 곰팡이가 보이고, 결국 식물 전체가 죽을 수 있다. 덩이줄기는 적갈색으로 썩는다."
+    ],
+    "causes": [
+      "난균(Phytophthora infestans)이 원인이다. 1840년대 아일랜드 대기근을 일으킨 병이다.",
+      "서늘하고 습할 때 퍼지며, 살아있는 조직(감염 씨감자, 자생 감자)에서만 살아남는다."
+    ],
+    "management": [
+      "의심되면 진단을 받고, 감염 식물은 바로 제거한다(퇴비 금지).",
+      "지역 단위로 함께 관리해야 하는 병이므로 지역 발생 정보와 방제 지침을 따른다."
+    ],
+    "prevention": [
+      "인증 씨감자를 심는다.",
+      "작년 감자에서 난 자생 감자를 없앤다."
+    ],
+    "sources": [
+      "https://www.NDSU.edu/agriculture/sites/default/files/2022-05/pp1849.pdf",
+      "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/late-blight-on-tomatoes-potatoes",
+      "https://www.uidaho.edu/-/media/UIdaho-Responsive/Files/Extension/publications/bul/bul1022.PDF?la=en"
+    ]
+  },
+  "Squash___Powdery_mildew": {
+    "name_ko": "호박 흰가루병 (Powdery mildew)",
+    "symptoms": [
+      "잎 양면, 줄기, 잎자루에 흰 가루 같은 곰팡이가 생긴다.",
+      "잎이 떨어지면 과실이 햇볕에 데거나 덜 익는다."
+    ],
+    "causes": [
+      "곰팡이(Podosphaera xanthii 등)가 원인이며, 포자가 바람으로 퍼진다.",
+      "한번 자리 잡으면 매우 빠르게 퍼진다."
+    ],
+    "management": [
+      "잎 뒷면까지 자주 살피고, 초기에 방제한다. 약제는 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "저항성 품종을 심는다.",
+      "통풍이 잘 되고 그늘이 없는 곳에 심는다."
+    ],
+    "sources": [
+      "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/cucurbits-powdery-mildew"
+    ]
+  },
+  "Strawberry___Leaf_scorch": {
+    "name_ko": "딸기 잎마름병 (Leaf scorch)",
+    "symptoms": [
+      "잎 윗면에 경계가 흐릿한 갈색~보라색 반점이 생긴다.",
+      "반점이 많으면 사이 조직이 붉어지고, 잎이 갈변하며 가장자리가 말려 탄 것처럼 보인다."
+    ],
+    "causes": [
+      "곰팡이(Diplocarpon earlianum)가 원인이며, 감염된 잎에서 겨울을 난다.",
+      "잎이 오래 젖고 비가 잦으며 15~25°C일 때 잘 생긴다."
+    ],
+    "management": [
+      "감염 잎을 제거한다.",
+      "살균제 방제 일정은 지역 딸기 재배 지침과 라벨을 따른다."
+    ],
+    "prevention": [
+      "저항성 품종을 고른다.",
+      "봄철 질소 과다 시비를 피한다(어린 잎이 많아지면 감염이 늘어난다)."
+    ],
+    "sources": [
+      "https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/ID/idleafspot.html",
+      "https://ask.ifas.ufl.edu/publication/PP359",
+      "https://ipm.illinois.edu/diseases/series700/rpd702/"
+    ]
+  },
+  "Tomato___Bacterial_spot": {
+    "name_ko": "토마토 세균점무늬병 (Bacterial spot)",
+    "symptoms": [
+      "잎에 짙은 갈색 반점(대개 0.8cm 이하)이 생기고, 젖으면 기름진 것처럼 보인다.",
+      "잎, 줄기, 과실 모두 감염될 수 있다."
+    ],
+    "causes": [
+      "세균(Xanthomonas 속)이 원인이며, 병든 잔재물과 종자에서 살아남는다.",
+      "식물이 젖어 있고 약 24~30°C일 때 감염된다."
+    ],
+    "management": [
+      "발생 후에는 방제가 어렵다. 수확 후 잔재물을 치우거나 바로 갈아엎는다."
+    ],
+    "prevention": [
+      "무병 모종을 쓴다.",
+      "토마토·고추가 아닌 작물과 윤작하고, 점적관수를 쓰며, 잎이 젖었을 때 작업하지 않는다."
+    ],
+    "sources": [
+      "https://extension.okstate.edu/programs/digital-diagnostics/plant-diseases/bacterial-speck-spot-on-tomatoes",
+      "https://open.clemson.edu/horticulture/3"
+    ]
+  },
+  "Tomato___Early_blight": {
+    "name_ko": "토마토 겹둥근무늬병 (Early blight)",
+    "symptoms": [
+      "아래 잎부터 연갈색·짙은 갈색 동심원(과녁 무늬) 병반이 생기고, 주변이 노랗게 변한다.",
+      "잎이 떨어지면 과실이 햇볕에 데기 쉽다."
+    ],
+    "causes": [
+      "곰팡이(Alternaria 속)가 원인이며, 잔재물에서 살아남는다.",
+      "따뜻하고 습하며 잎이 오래 젖어 있을 때 심해진다."
+    ],
+    "management": [
+      "발생하면 방제가 어렵다. 약제를 쓸 때는 같은 계열(FRAC 코드)을 연속으로 쓰지 말고 교대한다."
+    ],
+    "prevention": [
+      "토마토, 감자 등 가지과 작물을 2년 이상 윤작한다.",
+      "내병성 품종을 쓰고 가지과 잡초를 없앤다. 아침에 물을 주거나 점적관수를 쓴다."
+    ],
+    "sources": [
+      "https://plantpathology.ca.uky.edu/files/ppfs-vg-26.pdf",
+      "https://pddc.wisc.edu/?p=3875",
+      "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/solanaceous-early-blight"
+    ]
+  },
+  "Tomato___Late_blight": {
+    "name_ko": "토마토 역병 (Late blight)",
+    "symptoms": [
+      "잎에 불규칙하고 물에 젖은 듯한 병반이 생기고, 습하면 흰 곰팡이가 보인다.",
+      "줄기에 갈색~검은 병반이 생기고, 과실에는 단단한 갈색 반점이 생긴다."
+    ],
+    "causes": [
+      "난균(Phytophthora infestans)이 원인이며, 서늘하고 습할 때 포자가 바람에 실려 빠르게 퍼진다.",
+      "살아있는 조직에서만 살아남고, 흙이나 토마토 종자에서는 살아남지 않는다."
+    ],
+    "management": [
+      "감염 식물은 즉시 뽑아 처리한다(퇴비 금지).",
+      "병반이 있는 과실은 먹지 않는다. 다른 미생물에 오염되기 쉽다."
+    ],
+    "prevention": [
+      "건강한 모종을 쓰고 내병성 품종을 고른다.",
+      "지역 발생 정보를 확인한다."
+    ],
+    "sources": [
+      "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/late-blight-on-tomatoes-potatoes",
+      "https://www.extension.purdue.edu/extmedia/BP/BP-80-W.pdf"
+    ]
+  },
+  "Tomato___Leaf_Mold": {
+    "name_ko": "토마토 잎곰팡이병 (Leaf mold)",
+    "symptoms": [
+      "잎 윗면에 옅은 노란 반점이 생기고, 그 아래 잎 뒷면에 솜털 같은 곰팡이가 자란다.",
+      "역병으로 오인되기도 한다."
+    ],
+    "causes": [
+      "곰팡이(Passalora fulva)가 원인이다.",
+      "습도가 높은 온실·하우스 재배에서 특히 흔하다."
+    ],
+    "management": [
+      "감염 잎을 제거한다.",
+      "약제는 라벨과 지역 안내를 따른다."
+    ],
+    "prevention": [
+      "환기로 습도를 낮추고 잎이 오래 젖지 않게 한다.",
+      "저항성 품종을 쓴다."
+    ],
+    "sources": [
+      "https://Ag.umass.edu/sites/ag.umass.edu/files/pdf-doc-ppt/recognizing_tomato_blights.pdf",
+      "https://www.uaex.uada.edu/yard-garden/plant-health-clinic/docs/2021-Plant-Health-Clinic-Newsletters/Plant%20Health%20Clinic%20Newsletter-Issue%2017%20tomato%20part%202.pdf"
+    ]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "name_ko": "토마토 셉토리아 잎점무늬병 (Septoria leaf spot)",
+    "symptoms": [
+      "아래 잎부터 작은 원형 반점이 생긴다. 가운데는 황갈색~회색, 가장자리는 짙은 갈색이고 가운데에 작은 검은 점이 있다.",
+      "잎이 많이 떨어지면 과실이 햇볕에 데기 쉽다."
+    ],
+    "causes": [
+      "곰팡이(Septoria lycopersici)가 원인이며, 이전 작물 잔재물에서 겨울을 난다.",
+      "빗물 튐으로 퍼지고, 지지대나 철망 같은 도구에서도 살아남는다."
+    ],
+    "management": [
+      "수확 후 잔재물을 잘게 부숴 흙에 섞거나 치운다.",
+      "잎이 젖었을 때 작업하지 않는다."
+    ],
+    "prevention": [
+      "토마토를 같은 자리에 연속으로 심지 않는다.",
+      "가지과 잡초를 관리한다."
+    ],
+    "sources": [
+      "https://extension.okstate.edu/programs/digital-diagnostics/plant-diseases/septoria-leaf-spot",
+      "https://plantpathology.ca.uky.edu/files/ppfs-vg-26.pdf"
+    ]
+  },
+  "Tomato___Spider_mites_Two-spotted_spider_mite": {
+    "name_ko": "토마토 점박이응애 피해 (Two-spotted spider mite)",
+    "symptoms": [
+      "잎에 흰색·노란색 작은 점(긁힌 듯한 반점)이 생기고, 잎 뒷면이 황갈색으로 거칠어진다.",
+      "심하면 식물 전체에 가는 거미줄이 덮인다."
+    ],
+    "causes": [
+      "병이 아니라 해충(점박이응애, Tetranychus urticae) 피해다.",
+      "고온·건조하면 빠르게 늘어나 7일 만에 한 세대가 끝나기도 한다."
+    ],
+    "management": [
+      "잎 뒷면을 자주 살펴 조기에 발견한다.",
+      "포식성 응애 같은 천적을 쓰거나, 등록된 살비제를 라벨대로 쓴다."
+    ],
+    "prevention": [
+      "주변 잡초를 관리한다.",
+      "하우스는 고온·건조해지지 않게 관리한다."
+    ],
+    "sources": [
+      "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/two-spotted-spider-mite",
+      "https://entomology.entomology.prod-web.ca.uky.edu/files/ef310.pdf",
+      "https://extension.umd.edu/resource/expect-see-two-spotted-spider-mites-vegetables"
+    ]
+  },
+  "Tomato___Target_Spot": {
+    "name_ko": "토마토 갈색둥근무늬병 (Target spot)",
+    "symptoms": [
+      "작은 물에 젖은 점이 최대 2cm까지 커지며, 동심원과 뚜렷한 노란 테두리가 생긴다.",
+      "과실에도 움푹 팬 병반이 생긴다. 세균점무늬병, 겹둥근무늬병과 헷갈리기 쉽다."
+    ],
+    "causes": [
+      "곰팡이(Corynespora cassiicola)가 원인이다.",
+      "20~28°C에서 잎이 16시간 이상 젖어 있을 때 잘 생긴다."
+    ],
+    "management": [
+      "병든 잔재물을 치워 다음 작물로 넘어가지 않게 한다.",
+      "약제는 지역 지도 기관에 확인한다."
+    ],
+    "prevention": [
+      "윤작한다.",
+      "아직 상용 저항성 품종은 없다."
+    ],
+    "sources": [
+      "https://edis.ifas.ufl.edu/publication/PP351/pdf",
+      "https://worldveg.tind.io/record/39590/files/f0164.pdf"
+    ]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "name_ko": "토마토 황화잎말림바이러스병 (TYLCV)",
+    "symptoms": [
+      "식물이 심하게 위축되고, 잎이 작아지며 위로 오목하게 말리고 노랗게 변한다.",
+      "꽃이 떨어져 열매가 거의 달리지 않는다."
+    ],
+    "causes": [
+      "바이러스(Begomovirus)가 원인이다.",
+      "담배가루이(Bemisia tabaci)로만 전파된다."
+    ],
+    "management": [
+      "치료 약제가 없다. 감염 식물을 제거한다.",
+      "가루이를 관리한다."
+    ],
+    "prevention": [
+      "저항성 품종을 쓴다(부분 저항성).",
+      "방충망 등으로 가루이 유입을 막는다."
+    ],
+    "sources": [
+      "https://utia-dev.tennessee.edu/publication/SP1044",
+      "https://ephytia.inrae.fr/en/C/5258/Tomato-Ecology-epidemiology",
+      "https://typeset.io/pdf/the-viral-etiology-of-tomato-yellow-leaf-curl-disease-a-1k1s82hi2h.pdf"
+    ]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "name_ko": "토마토 모자이크바이러스병 (ToMV)",
+    "symptoms": [
+      "잎에 짙은 녹색과 옅은 녹색이 섞인 얼룩(모자이크)이 생긴다.",
+      "잎이 뒤틀리거나 생장이 나빠지고, 과실에 얼룩이 생길 수 있다."
+    ],
+    "causes": [
+      "바이러스(Tobamovirus)가 원인이다.",
+      "손, 도구, 즙액으로 쉽게 옮는다. 담배 제품에 바이러스가 있을 수 있다."
+    ],
+    "management": [
+      "치료 약제가 없다. 감염 식물을 뽑아 처리한다(퇴비 금지).",
+      "작업 전후 손을 비누로 씻고 도구를 소독한다."
+    ],
+    "prevention": [
+      "저항성 품종을 쓴다(종자 설명에 ToMV, TMV로 표기).",
+      "믿을 수 있는 곳에서 모종을 구입한다."
+    ],
+    "sources": [
+      "https://u.osu.edu/vegetablediseasefacts/?p=1269",
+      "https://extension.umn.edu/disease-management/tomato-viruses",
+      "https://hortsense.cahnrs.wsu.edu/fact-sheet/tomato-mosaic-viruses/"
+    ]
+  }
+}

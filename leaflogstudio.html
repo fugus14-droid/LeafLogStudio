@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5faed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>잎살핌 HTML</title>
+  <link rel="icon" href="/icon.svg">
+  <style>
+    :root { --paper:#f5faed; --ink:#26352a; --muted:#586552; --edge:#dce4d5; --tint:#d8edab; --cream:#fbf3df; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+    header { height:72px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--edge); background:var(--paper); position:sticky; top:0; z-index:5; }
+    .brand { display:flex; align-items:center; gap:8px; font-size:22px; font-weight:800; }
+    .brand img { width:30px;height:30px; }
+    main { max-width:688px; margin:auto; padding:22px 22px 92px; }
+    h1 { margin:0 0 16px; font-size:25px; }
+    h2 { font-size:17px; }
+    .card { background:#fff; border:1px solid var(--edge); border-radius:16px; padding:14px; }
+    .shoot { height:300px; display:grid; place-items:center; overflow:hidden; background:#efeee8; border-radius:12px; }
+    .shoot img { max-width:100%; max-height:100%; object-fit:contain; }
+    .preview { display:none; height:248px; overflow:hidden; border-radius:12px; background:#fff; place-items:center; }
+    .preview img { max-width:100%; max-height:100%; object-fit:contain; }
+    .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    button, select { min-height:50px; border-radius:12px; border:1px solid var(--edge); background:#fff; color:var(--ink); font:inherit; font-weight:700; padding:10px 14px; }
+    button.primary { background:var(--tint); width:100%; border:0; }
+    button.full { flex:1; }
+    select { width:100%; background:#fff; }
+    .hidden { display:none !important; }
+    .status { margin:12px 0; padding:12px; border-radius:12px; background:var(--cream); }
+    .candidate { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--edge); }
+    .catalog { margin-top:12px; }
+    details { background:#fff; border:1px solid var(--edge); border-radius:12px; margin:8px 0; padding:10px; }
+    details summary { cursor:pointer; font-weight:700; }
+    .catalog-entry { width:100%; text-align:left; margin-top:6px; }
+    nav { position:fixed; left:0; right:0; bottom:0; height:66px; background:#fff; border-top:1px solid var(--edge); display:grid; grid-template-columns:repeat(2,1fr); padding-bottom:env(safe-area-inset-bottom); }
+    nav button { border:0; border-radius:14px; margin:6px 8px; background:#fff; }
+    nav button.active { background:var(--tint); }
+  </style>
+</head>
+<body>
+  <header><div class="brand"><img src="/icon.svg" alt=""><span>잎살핌 HTML</span></div></header>
+  <main>
+    <section id="diagnose">
+      <h1>어떤 잎을 살펴볼까요?</h1>
+      <div id="chooseStep">
+        <div class="shoot" id="shootExample"><img src="/assets/assets/catalog/21.jpg" alt="딸기 잎 촬영 예시"></div>
+        <div class="row">
+          <button class="full" type="button" id="pickButton">사진 선택</button>
+          <button class="full" type="button" id="cameraButton">카메라로 찍기</button>
+        </div>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" class="hidden">
+        <p id="fileInfo"></p>
+      </div>
+      <div id="previewStep" class="hidden">
+        <div class="preview" id="previewBox"><img id="previewImage" alt="선택한 잎 사진"></div>
+        <h2>어떤 작물인가요?</h2>
+        <select id="cropSelect"><option value="">작물 모름</option></select>
+        <div class="row"><button class="primary" type="button" id="predictButton">진단하기</button></div>
+      </div>
+      <div id="busy" class="status hidden">모델이 잎 사진을 분석하고 있어요.</div>
+      <div id="error" class="status hidden"></div>
+      <div id="result" class="hidden"></div>
+    </section>
+    <section id="catalog" class="hidden">
+      <h1>병해 도감</h1>
+      <div id="catalogList"></div>
+    </section>
+  </main>
+  <nav>
+    <button type="button" id="diagnoseTab" class="active">진단</button>
+    <button type="button" id="catalogTab">병해 도감</button>
+  </nav>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let photoFile = null;
+    let catalog = [];
+
+    async function loadStatus() {
+      const response = await fetch('/api/status');
+      const status = await response.json();
+      const select = $('cropSelect');
+      Object.entries(status.crops || {}).forEach(([key, name]) => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+    }
+
+    async function loadCatalog() {
+      const response = await fetch('/api/journal/catalog');
+      if (!response.ok) throw new Error('도감 정보를 불러오지 못했어요.');
+      catalog = await response.json();
+      const list = $('catalogList');
+      list.innerHTML = '';
+      const crops = [...new Set(catalog.map(item => item.crop))];
+      crops.forEach(crop => {
+        const details = document.createElement('details');
+        details.innerHTML = `<summary>${crop}</summary>`;
+        catalog.filter(item => item.crop === crop).forEach(item => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'catalog-entry';
+          button.textContent = item.name;
+          button.onclick = () => openCatalog(item);
+          details.appendChild(button);
+        });
+        list.appendChild(details);
+      });
+    }
+
+    function openCatalog(item) {
+      $('diagnose').classList.add('hidden');
+      $('catalog').classList.remove('hidden');
+      $('diagnoseTab').classList.remove('active');
+      $('catalogTab').classList.add('active');
+      $('catalogList').innerHTML = `
+        <button type="button" onclick="showCatalogList()">← 도감 목록</button>
+        <div class="card" style="margin-top:12px">
+          <h1>${item.name}</h1>
+          ${item.photo_asset ? `<img src="/assets/assets/${item.photo_asset.replace(/^assets\\//, '')}" alt="${item.name} 대표 사진" style="width:100%;max-height:280px;object-fit:contain;border-radius:12px">` : ''}
+          ${item.photo_source_url ? `<p><a href="${item.photo_source_url}" target="_blank" rel="noopener">사진 원본</a></p>` : ''}
+          ${(item.guide?.symptoms || []).map(text => `<p>• ${text}</p>`).join('')}
+          ${(item.guide?.management || []).map(text => `<p>관리 · ${text}</p>`).join('')}
+          ${(item.guide?.prevention || []).map(text => `<p>예방 · ${text}</p>`).join('')}
+        </div>`;
+    }
+
+    async function showCatalogList() {
+      await loadCatalog();
+      $('diagnose').classList.add('hidden');
+      $('catalog').classList.remove('hidden');
+    }
+
+    $('pickButton').onclick = () => $('photoInput').click();
+    $('cameraButton').onclick = () => {
+      if (!window.isSecureContext) {
+        $('error').textContent = '카메라 촬영에는 HTTPS 주소가 필요해요. 사진 선택을 사용해 주세요.';
+        $('error').classList.remove('hidden');
+        return;
+      }
+      $('photoInput').click();
+    };
+    $('photoInput').onchange = () => {
+      const file = $('photoInput').files[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        $('error').textContent = '10MB 이하의 사진을 골라 주세요.';
+        $('error').classList.remove('hidden');
+        return;
+      }
+      photoFile = file;
+      $('error').classList.add('hidden');
+      $('previewImage').src = URL.createObjectURL(file);
+      $('previewBox').style.display = 'grid';
+      $('chooseStep').classList.add('hidden');
+      $('previewStep').classList.remove('hidden');
+    };
+    $('predictButton').onclick = async () => {
+      if (!photoFile) return;
+      $('busy').classList.remove('hidden');
+      $('error').classList.add('hidden');
+      $('result').classList.add('hidden');
+      const form = new FormData();
+      form.append('photo', photoFile);
+      form.append('crop', $('cropSelect').value);
+      try {
+        const response = await fetch('/api/predict', { method:'POST', body:form });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || '사진을 다시 확인해 주세요.');
+        renderResult(data);
+      } catch (error) {
+        $('error').textContent = error.message;
+        $('error').classList.remove('hidden');
+      } finally {
+        $('busy').classList.add('hidden');
+      }
+    };
+
+    function renderResult(data) {
+      const result = $('result');
+      const guarded = data.guarded || {};
+      const candidates = guarded.candidates || [];
+      const first = guarded.first;
+      const guide = data.guide;
+      let html = `<div class="card"><h1>${guarded.status === 'held' ? '판정 보류' : '살펴본 결과'}</h1>`;
+      if (guarded.status === 'held') {
+        html += `<div class="status">${guarded.message || '잎이 잘 보이는 사진으로 다시 시도해 주세요.'}</div>`;
+      }
+      if (first) html += `<h2>${first.name}</h2><p>모델 점수 ${(first.score * 100).toFixed(1)}%</p>`;
+      candidates.forEach((item, index) => {
+        if (index > 0) html += `<div class="candidate"><span>${item.name}</span><strong>${(item.score * 100).toFixed(1)}%</strong></div>`;
+      });
+      if (guide) html += `<p>${guide.message || ''}</p>`;
+      html += `<div class="row"><button class="full" type="button" onclick="retry()">다른 사진 선택</button></div></div>`;
+      result.innerHTML = html;
+      result.classList.remove('hidden');
+    }
+
+    function retry() {
+      photoFile = null;
+      $('photoInput').value = '';
+      $('previewStep').classList.add('hidden');
+      $('chooseStep').classList.remove('hidden');
+      $('result').classList.add('hidden');
+    }
+
+    $('diagnoseTab').onclick = () => {
+      $('diagnose').classList.remove('hidden');
+      $('catalog').classList.add('hidden');
+      $('diagnoseTab').classList.add('active');
+      $('catalogTab').classList.remove('active');
+    };
+    $('catalogTab').onclick = async () => {
+      await showCatalogList();
+      $('diagnoseTab').classList.remove('active');
+      $('catalogTab').classList.add('active');
+    };
+
+    loadStatus().catch(() => {
+      $('error').textContent = '모델 서버에 연결하지 못했어요.';
+      $('error').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "strawberry_healthy.jpg",
+    "dataset": "PlantVillage raw/color",
+    "split": "test",
+    "label": "Strawberry___healthy",
+    "path": "raw/color/Strawberry___healthy/61c8f6ba-9074-44c7-852b-4f34032a6b5e___RS_HL 1721.JPG"
+  },
+  {
+    "file": "strawberry_leaf_scorch.jpg",
+    "dataset": "PlantVillage raw/color",
+    "split": "test",
+    "label": "Strawberry___Leaf_scorch",
+    "path": "raw/color/Strawberry___Leaf_scorch/6d2d1e82-01f1-451f-83d8-18fd6c7b9b95___RS_L.Scorch 1522.JPG"
+  },
+  {
+    "file": "soybean_healthy.jpg",
+    "dataset": "PlantVillage raw/color",
+    "split": "test",
+    "label": "Soybean___healthy",
+    "path": "raw/color/Soybean___healthy/13388e2d-b866-44c1-bc84-e1e45f111d29___RS_HL 4599.JPG"
+  },
+  {
+    "file": "citrus_hlb.jpg",
+    "dataset": "PlantVillage raw/color",
+    "split": "test",
+    "label": "Orange___Haunglongbing_(Citrus_greening)",
+    "path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/9eae48ee-28cc-4c4a-9851-c608bbb38e68___CREC_HLB 3961.JPG"
+  }
+]

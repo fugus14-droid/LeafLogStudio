@@ -1,0 +1,218 @@
+{
+  "attribution": "PlantVillage · Hughes·Salathé / Mohanty 등 공개본",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "dataset_url": "https://huggingface.co/datasets/mohanty/PlantVillage",
+  "photos": {
+    "Apple___Apple_scab": {
+      "asset": "assets/catalog/00.jpg",
+      "name": "사과 검은별무늬병 (Apple scab)",
+      "crop": "사과",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___Apple_scab/00075aa8-d81a-4184-8541-b692b78d398a___FREC_Scab%203335.JPG",
+      "sha256": "cc34c72a9d19c74ab2fe86204143856e370d0c981a90382535811b262bb15dda"
+    },
+    "Apple___Black_rot": {
+      "asset": "assets/catalog/01.jpg",
+      "name": "사과 검은썩음병 (Black rot)",
+      "crop": "사과",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___Black_rot/04e74a0c-bda4-4e06-aeab-ec24b1007994___JR_FrgE.S%208782.JPG",
+      "sha256": "c68bbaaff01ea2a5efd664aa5b89be9c050c68abe5c440f68bcc813d20e909a6"
+    },
+    "Apple___Cedar_apple_rust": {
+      "asset": "assets/catalog/02.jpg",
+      "name": "사과 붉은별무늬병 (Cedar apple rust)",
+      "crop": "사과",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___Cedar_apple_rust/0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C.Rust%203762.JPG",
+      "sha256": "3698fd8512d457d19f7082107b3edb0e2054cea734a12ae14afe2555d422116a"
+    },
+    "Apple___healthy": {
+      "asset": "assets/catalog/03.jpg",
+      "name": "사과 정상",
+      "crop": "사과",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___healthy/017fd21b-142f-4988-849a-5fd316ea9a1b___RS_HL%206279.JPG",
+      "sha256": "c214509297dde82ded25aefeeaef6c294e8f27be8de274f60cac1646b3ddb4b7"
+    },
+    "Blueberry___healthy": {
+      "asset": "assets/catalog/04.jpg",
+      "name": "블루베리 정상",
+      "crop": "블루베리",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Blueberry___healthy/02bc9464-dc06-4289-88a6-54a0cbee99df___RS_HL%200652.JPG",
+      "sha256": "6e3627bca7dfca2f3498268d148b40e0f96ab8af4b159083c6652ba85737cd14"
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "asset": "assets/catalog/05.jpg",
+      "name": "체리 흰가루병 (Powdery mildew)",
+      "crop": "체리",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Cherry_%28including_sour%29___Powdery_mildew/00705aa7-5ea2-4419-9440-8ba65e108eb9___FREC_Pwd.M%200267.JPG",
+      "sha256": "a44891610dd4cc1c2aed64554a04eac8fef89928d6ffeb487f385e0f9d416418"
+    },
+    "Cherry_(including_sour)___healthy": {
+      "asset": "assets/catalog/06.jpg",
+      "name": "체리 정상",
+      "crop": "체리",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Cherry_%28including_sour%29___healthy/02b90e70-80a6-415d-b6a8-07e22dead5c4___JR_HL%209892.JPG",
+      "sha256": "8294b159fc7bd1e0d7ed4897617b91f8e8d76d89b80530983f2237df47f9d6e0"
+    },
+    "Grape___Black_rot": {
+      "asset": "assets/catalog/07.jpg",
+      "name": "포도 검은썩음병 (Black rot)",
+      "crop": "포도",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Black_rot/04bd87b8-f596-4ccc-a9c9-6af129535edc___FAM_B.Rot%200578.JPG",
+      "sha256": "06f678ae4cdfd682afbb8968b14e7d2ee67f32b87d7f7257aa5503c2fe6e1a03"
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "asset": "assets/catalog/08.jpg",
+      "name": "포도 에스카병 (Esca, Black measles)",
+      "crop": "포도",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Esca_%28Black_Measles%29/02223cc6-30d2-408d-a091-65257d044a50___FAM_B.Msls%200908.JPG",
+      "sha256": "bc03aac4e4b5ba4dd10c27b522965e3f03c2bef5ae7e84bdd68063dc1f9e51d1"
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "asset": "assets/catalog/09.jpg",
+      "name": "포도 갈색무늬병 (Isariopsis leaf spot)",
+      "crop": "포도",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Leaf_blight_%28Isariopsis_Leaf_Spot%29/00ed3cc2-020b-499f-a951-d772dea3b154___FAM_L.Blight%204653.JPG",
+      "sha256": "8ac0cb16862378bcccadaab1c71175ec220b807ff0840b75fc7fccb44c845661"
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "asset": "assets/catalog/10.jpg",
+      "name": "감귤 그린닝병 (Huanglongbing, HLB)",
+      "crop": "감귤",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Orange___Haunglongbing_%28Citrus_greening%29/9eae48ee-28cc-4c4a-9851-c608bbb38e68___CREC_HLB%203961.JPG",
+      "sha256": "90ebafe30a06871990bf0997149a7248249415a6a6bfc9f62b3265f8ec0274e0"
+    },
+    "Peach___Bacterial_spot": {
+      "asset": "assets/catalog/11.jpg",
+      "name": "복숭아 세균구멍병 (Bacterial spot)",
+      "crop": "복숭아",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Peach___Bacterial_spot/005b14ab-17f0-40c3-af15-87abf7d4ac23___Rutg._Bact.S%202083.JPG",
+      "sha256": "31c3b7753ea9c76b6e19c6acc45dbc7bf71af5a090bf3a55cf614a47845e4cab"
+    },
+    "Peach___healthy": {
+      "asset": "assets/catalog/12.jpg",
+      "name": "복숭아 정상",
+      "crop": "복숭아",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Peach___healthy/0330bd7f-3401-4dd5-9462-5300a6e19b7c___Rutg._HL%203621.JPG",
+      "sha256": "173ddb38681949be85e0872efbe840c75b39057678b07e63b7d74e55b64d2b7c"
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "asset": "assets/catalog/13.jpg",
+      "name": "고추(피망) 세균점무늬병 (Bacterial spot)",
+      "crop": "피망",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Pepper%2C_bell___Bacterial_spot/02baf62e-11e2-4dde-97fb-e369b57d55d3___JR_B.Spot%208971.JPG",
+      "sha256": "d02d91a75226a654d16128caf8d67cd393d0b8e089cf83122b671d0648839e16"
+    },
+    "Pepper,_bell___healthy": {
+      "asset": "assets/catalog/14.jpg",
+      "name": "피망 정상",
+      "crop": "피망",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Pepper%2C_bell___healthy/0137d804-551d-4f78-88b4-d603056dd7e7___JR_HL%207719.JPG",
+      "sha256": "e66e31c02d0ec72838ab1657f073d39a6391138414ae63c0068a3054e12835df"
+    },
+    "Potato___Early_blight": {
+      "asset": "assets/catalog/15.jpg",
+      "name": "감자 겹둥근무늬병 (Early blight)",
+      "crop": "감자",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Potato___Early_blight/034959c1-f1e8-4a79-a6d5-3c1d14efa2f3___RS_Early.B%207136.JPG",
+      "sha256": "83b0d685bb113b8ab25717da3b2ecdd8fb8775e7160ec698267d89a7ef93e8c4"
+    },
+    "Potato___Late_blight": {
+      "asset": "assets/catalog/16.jpg",
+      "name": "감자 역병 (Late blight)",
+      "crop": "감자",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Potato___Late_blight/01ad74ce-eb28-42c7-9204-778d17cfd45c___RS_LB%202669.JPG",
+      "sha256": "4975349cb0ed34630ede27cba6b65ab67b4bc00c12bfbe344618fb194527ee56"
+    },
+    "Potato___healthy": {
+      "asset": "assets/catalog/17.jpg",
+      "name": "감자 정상",
+      "crop": "감자",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Potato___healthy/2dee1571-ef6b-40ef-8c46-334e89aad3f1___RS_HL%201950.JPG",
+      "sha256": "393b556bfdbca0629e8ef9db922eeea6f322ac7deb8bd8e80ba6503feee6e91f"
+    },
+    "Raspberry___healthy": {
+      "asset": "assets/catalog/18.jpg",
+      "name": "라즈베리 정상",
+      "crop": "라즈베리",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Raspberry___healthy/00a3fc0e-64cc-4e35-ac2f-aef04fda9b22___Mary_HL%209177.JPG",
+      "sha256": "49492c3785d7e41e98b05eb91057b471d5006f5a44b9400c1272d0805f3068a6"
+    },
+    "Soybean___healthy": {
+      "asset": "assets/catalog/19.jpg",
+      "name": "콩 정상",
+      "crop": "콩",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Soybean___healthy/00457581-0077-442d-b19a-0dc6027e8cfc___RS_HL%205635.JPG",
+      "sha256": "fc2a06d55688e38e818b4dcef07942436d6517ed1ab9a285a45c2c4d02736743"
+    },
+    "Strawberry___Leaf_scorch": {
+      "asset": "assets/catalog/20.jpg",
+      "name": "딸기 잎마름병 (Leaf scorch)",
+      "crop": "딸기",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Strawberry___Leaf_scorch/6d2d1e82-01f1-451f-83d8-18fd6c7b9b95___RS_L.Scorch%201522.JPG",
+      "sha256": "2448da5d792f36e41ad2a9195c35de02168a87e4f7c68c926da89c44cd929bbf"
+    },
+    "Strawberry___healthy": {
+      "asset": "assets/catalog/21.jpg",
+      "name": "딸기 정상",
+      "crop": "딸기",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Strawberry___healthy/61c8f6ba-9074-44c7-852b-4f34032a6b5e___RS_HL%201721.JPG",
+      "sha256": "a135c5633c90605b0bb7ed145725fe243841ac782bf8af73ea6790391447a267"
+    },
+    "Tomato___Bacterial_spot": {
+      "asset": "assets/catalog/22.jpg",
+      "name": "토마토 세균점무늬병 (Bacterial spot)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Bacterial_spot/01a3cf3f-94c1-44d5-8972-8c509d62558e___GCREC_Bact.Sp%203396.JPG",
+      "sha256": "36f537cc7496d7bfb5221832df23d58a5adf9892c44b127afee82ccb0a357269"
+    },
+    "Tomato___Early_blight": {
+      "asset": "assets/catalog/23.jpg",
+      "name": "토마토 겹둥근무늬병 (Early blight)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Early_blight/0401adc0-0998-4d8e-90de-4eae8caf4248___RS_Erly.B%208446.JPG",
+      "sha256": "ffc090c36476d7af758c00e5c9251d7a655623980f307cccb7e23afe02eed8fb"
+    },
+    "Tomato___Late_blight": {
+      "asset": "assets/catalog/24.jpg",
+      "name": "토마토 역병 (Late blight)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Late_blight/076b2ce4-1c8f-42a6-9f7d-b0be9c0a01cd___RS_Late.B%205108.JPG",
+      "sha256": "17ef61d198184478a18afb95ef4a82887ae76d5bf16a6895c9fc85ad44707f47"
+    },
+    "Tomato___Leaf_Mold": {
+      "asset": "assets/catalog/25.jpg",
+      "name": "토마토 잎곰팡이병 (Leaf mold)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Leaf_Mold/0185befe-f0b5-4848-9677-f33c2237f4e9___Crnl_L.Mold%208729.JPG",
+      "sha256": "d8e929982f75d3bb6b8e0789073634619e3596084a05980597005369552f78dc"
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "asset": "assets/catalog/26.jpg",
+      "name": "토마토 셉토리아 잎점무늬병 (Septoria leaf spot)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Septoria_leaf_spot/009ce7ca-77de-4e4e-9f59-bec9162df779___Matt.S_CG%207403.JPG",
+      "sha256": "1184447a1970eb4275ff2ab687d0719f814675278ad398d5d0e5e8edefe47845"
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "asset": "assets/catalog/27.jpg",
+      "name": "토마토 점박이응애 피해 (Two-spotted spider mite)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/0d6a202a-046f-47b2-beec-cc6a1e7deae6___Com.G_SpM_FL%208937.JPG",
+      "sha256": "b71869efaf6207a61c07ac2eb4dcfb70e554aa35bf6fc35e8d57e01a6102407d"
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "asset": "assets/catalog/28.jpg",
+      "name": "토마토 황화잎말림바이러스병 (TYLCV)",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/016bbee4-7b9d-40c8-a802-2bbf00f3bb27___YLCV_NREC%202290.JPG",
+      "sha256": "a78fea3cf8776e31a086f93dfbc2aaf527de24c3ede11ffd402c66e6c17c987a"
+    },
+    "Tomato___healthy": {
+      "asset": "assets/catalog/29.jpg",
+      "name": "토마토 정상",
+      "crop": "토마토",
+      "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___healthy/00bce074-967b-4d50-967a-31fdaa35e688___RS_HL%200223.JPG",
+      "sha256": "41ae744b5de0ef4daa7936b2bbfb3d02974c675800a5a514761591670612a014"
+    }
+  }
+}

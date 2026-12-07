@@ -1,0 +1,35 @@
+name: plant_leaf_demo
+description: Plant leaf diagnosis demo and evaluation for the team project.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.4.0
+  image_picker: ^1.1.2
+  url_launcher: ^6.3.2
+  web: ^1.1.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/catalog/
+    - assets/replay_results.json
+    - assets/evaluation.json
+    - assets/plantvillage.jpg
+    - demo/strawberry_healthy.jpg
+    - assets/plantdoc.jpg
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: LeafSans
+      fonts:
+        - asset: assets/fonts/LeafSans-Regular.ttf
+        - asset: assets/fonts/LeafSans-Bold.ttf
+          weight: 700
+

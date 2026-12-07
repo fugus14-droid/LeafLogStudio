@@ -1,0 +1,969 @@
+{
+  "checked": "2026-12-05",
+  "farms": [
+    {
+      "id": "campus",
+      "name": "교내실습장",
+      "address": "광주 북구 용봉로 77",
+      "source": "https://agro.jnu.ac.kr/agrobio/10094/subview.do",
+      "directions": "https://agro.jnu.ac.kr/agrobio/15053/subview.do",
+      "units": [
+        {
+          "id": "66a6ff9569a27a",
+          "name": "표본온실",
+          "code": "가-BB 01",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "5b4e0204eb942a",
+          "name": "8연동온실",
+          "code": "가-BB 02",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "955f750993b016",
+          "name": "쌍봉온실",
+          "code": "가-BB 03",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "dffbec9a240764",
+          "name": "수목온실A동",
+          "code": "가-BB 04",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "81cf68a58d7ac2",
+          "name": "수목온실B동",
+          "code": "가-BB 05",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "b1087bf6657071",
+          "name": "특성화온실",
+          "code": "가-BB 06",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "bcff9a53fbe9f4",
+          "name": "버섯재배사",
+          "code": "가-BB 07",
+          "group": "온실재배",
+          "note": ""
+        },
+        {
+          "id": "aeb6f23a3429fb",
+          "name": "기후변화모의시설 (제어실)",
+          "code": "가-RPH",
+          "group": "비닐하우스",
+          "note": "답작포 1-1"
+        },
+        {
+          "id": "e78fcf7c250f71",
+          "name": "기후변화모의시설 식물비닐-01",
+          "code": "가-RPH 01",
+          "group": "비닐하우스",
+          "note": "답작포 1-2"
+        },
+        {
+          "id": "b47d44e4dacb49",
+          "name": "기후변화모의시설 식물비닐-02",
+          "code": "가-RPH 02",
+          "group": "비닐하우스",
+          "note": "답작포 1-2"
+        },
+        {
+          "id": "7694e65f5e607d",
+          "name": "기후변화모의시설 식물비닐-03",
+          "code": "가-RPH 03",
+          "group": "비닐하우스",
+          "note": "답작포 1-3"
+        },
+        {
+          "id": "dc1f1be36626a2",
+          "name": "기후변화모의시설 식물비닐-04",
+          "code": "가-RPH 04",
+          "group": "비닐하우스",
+          "note": "답작포 1-3"
+        },
+        {
+          "id": "23fb64bf963825",
+          "name": "기후변화모의시설 식물비닐-05",
+          "code": "가-RPH 05",
+          "group": "비닐하우스",
+          "note": "답작포 1-4"
+        },
+        {
+          "id": "8f0e7dc04bedb1",
+          "name": "기후변화모의시설 식물비닐-06",
+          "code": "가-RPH 06",
+          "group": "비닐하우스",
+          "note": "답작포 1-4"
+        },
+        {
+          "id": "676b63dcd7da8d",
+          "name": "집약연구시설 식물비닐-07",
+          "code": "가-DPH 01",
+          "group": "비닐하우스",
+          "note": "모터실(물탱크)"
+        },
+        {
+          "id": "7669c18f4c9132",
+          "name": "집약연구시설 식물비닐-08",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "5f55952b71ed2c",
+          "name": "집약연구시설 식물비닐-09",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "59c897174897e4",
+          "name": "집약연구시설 식물비닐-10",
+          "code": "가-DPH 02",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "d67dfc2c634a79",
+          "name": "집약연구시설 식물비닐-11",
+          "code": "가-DPH 03",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "36a8446f558183",
+          "name": "집약연구시설 식물비닐-12",
+          "code": "가-DPH 04",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "c20355aeb68e6d",
+          "name": "집약연구시설 식물비닐-13",
+          "code": "가-DPH 05",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "4707ff7d40a04f",
+          "name": "집약연구시설 식물비닐-14",
+          "code": "가-DPH 06",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "f98e401f1cbf1e",
+          "name": "집약연구시설 식물비닐-15",
+          "code": "가-DPH 07",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "1288b1a753cbbb",
+          "name": "집약연구시설 식물비닐-16",
+          "code": "가-DPH 08",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "c1c19f72a17651",
+          "name": "집약연구시설 식물비닐-17",
+          "code": "가-DPH 09",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "555e84a3da6250",
+          "name": "집약연구시설 식물비닐-18",
+          "code": "가-DPH 10",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "3d28082f8d39ec",
+          "name": "집약연구시설 식물비닐-19",
+          "code": "가-DPH 11",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "39246b0d6600e5",
+          "name": "집약연구시설 식물비닐-20",
+          "code": "가-DPH 12",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "a4b8d8f4c52217",
+          "name": "집약연구시설 식물비닐-21",
+          "code": "가-DPH 13",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "256b0647dff435",
+          "name": "집약연구시설 식물비닐-22",
+          "code": "가-DPH 14",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "18066d7efb237e",
+          "name": "집약연구시설 식물비닐-23",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "bdf126a6fbb7d2",
+          "name": "집약연구시설 식물비닐-24",
+          "code": "가-DPH 15",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "b8e6d154fb8a44",
+          "name": "8연동온실 부속 식물비닐-25",
+          "code": "가-DPH 16",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "3d39ad0aec7721",
+          "name": "8연동온실 부속 식물비닐-26",
+          "code": "가-DPH 17",
+          "group": "비닐하우스",
+          "note": "과수 격리포"
+        },
+        {
+          "id": "babd2cde963d88",
+          "name": "8연동온실 부속 식물비닐-27",
+          "code": "가-DPH 18",
+          "group": "비닐하우스",
+          "note": "석류, 감 재배",
+          "reported_crops": [
+            "석류",
+            "감"
+          ]
+        },
+        {
+          "id": "5185e97f71851b",
+          "name": "스마트팜시설 식물비닐-28~35",
+          "code": "가-DPH 19",
+          "group": "비닐하우스",
+          "note": "딸기, 파프리카",
+          "reported_crops": [
+            "딸기",
+            "파프리카"
+          ]
+        },
+        {
+          "id": "7bd749fb5b9643",
+          "name": "식물비닐-36",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "a3e9b431df19f6",
+          "name": "식물비닐-37",
+          "code": "가-DPH 20",
+          "group": "비닐하우스",
+          "note": "머루",
+          "reported_crops": [
+            "머루"
+          ]
+        },
+        {
+          "id": "8f201955bf388c",
+          "name": "식물비닐-38",
+          "code": "가-DPH 22",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "e06ca8a6571e8d",
+          "name": "식물비닐-39",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "1170c46b048803",
+          "name": "반려견사육사 동물비닐-01",
+          "code": "가-DPH 23",
+          "group": "비닐하우스",
+          "note": "개"
+        },
+        {
+          "id": "ff58903d862908",
+          "name": "초식가축사육사 동물비닐-02",
+          "code": "가-DPH 24",
+          "group": "비닐하우스",
+          "note": "사육장내"
+        },
+        {
+          "id": "9e3fdcb1133d7f",
+          "name": "초화류재배 산림비닐-01",
+          "code": "가-DPH 21",
+          "group": "비닐하우스",
+          "note": "초화류"
+        },
+        {
+          "id": "fcfd15d30f65de",
+          "name": "산림비닐-02",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "4542cc13617b94",
+          "name": "산림비닐-03",
+          "code": "",
+          "group": "비닐하우스",
+          "note": "수목원내"
+        },
+        {
+          "id": "ee77c25daf0ca5",
+          "name": "스마트온실 산림비닐-04",
+          "code": "",
+          "group": "비닐하우스",
+          "note": ""
+        },
+        {
+          "id": "d0015dbdf8b080",
+          "name": "답작포-1",
+          "code": "가-RPH",
+          "group": "포장",
+          "note": "시험포"
+        },
+        {
+          "id": "2cf8818bbcc306",
+          "name": "답작포-2",
+          "code": "가-RF 02",
+          "group": "포장",
+          "note": "생산포"
+        },
+        {
+          "id": "b070894788c73f",
+          "name": "답작포-3",
+          "code": "가-RF 03",
+          "group": "포장",
+          "note": "격리포"
+        },
+        {
+          "id": "ec8aa2444dd12d",
+          "name": "전작포-1",
+          "code": "가-DF 01",
+          "group": "포장",
+          "note": "경지정리"
+        },
+        {
+          "id": "5ddbd26f506482",
+          "name": "전작포-2",
+          "code": "가-DF 02",
+          "group": "포장",
+          "note": "성토정지"
+        },
+        {
+          "id": "97e80d3de3f5ae",
+          "name": "전작포-3",
+          "code": "가-DF 03",
+          "group": "포장",
+          "note": "컨테이너재배지"
+        },
+        {
+          "id": "6e7d0962ab2ee8",
+          "name": "전작포-4",
+          "code": "가-DF 04",
+          "group": "포장",
+          "note": "장미재배포",
+          "reported_crops": [
+            "장미"
+          ]
+        },
+        {
+          "id": "55b77d11ff8ee8",
+          "name": "전작포-5",
+          "code": "가-DF 05",
+          "group": "포장",
+          "note": "도시농업(텃밭1)"
+        },
+        {
+          "id": "48469a8bb5c152",
+          "name": "전작포-6",
+          "code": "가-DF 06",
+          "group": "포장",
+          "note": "도시농업(텃밭2)"
+        },
+        {
+          "id": "698ad25006e4b7",
+          "name": "전작포-7",
+          "code": "가-DF 07",
+          "group": "포장",
+          "note": "초화류육묘/전시포"
+        },
+        {
+          "id": "a89ecc60bafc4b",
+          "name": "전작포-8",
+          "code": "가-DF 08",
+          "group": "포장",
+          "note": "신규조성"
+        },
+        {
+          "id": "fb8a25b8ca4aea",
+          "name": "묘포",
+          "code": "가-TF",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "b436de4cef51cd",
+          "name": "방목초지포",
+          "code": "가-PF",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "e2e86623102658",
+          "name": "농교원 본관",
+          "code": "가-BA 01",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "3adba34f718f0a",
+          "name": "농기계창고",
+          "code": "가-BA 02",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "059ff42a7e18f8",
+          "name": "수목학생실습관",
+          "code": "가-BA 03",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "d90392a00114da",
+          "name": "농산폐기물분리수거장",
+          "code": "가-BA 04",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "9b59d3103b0037",
+          "name": "도시농업지원시설",
+          "code": "가-BA 05",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "658daef960cf45",
+          "name": "저온저장고",
+          "code": "가-BA 06",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "1bcf485c416104",
+          "name": "관정시설",
+          "code": "가-BA 07",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "af9921dbb2a71f",
+          "name": "수목간이농기계사",
+          "code": "가-BA 08",
+          "group": "관리시설",
+          "note": ""
+        },
+        {
+          "id": "c853d471c2a748",
+          "name": "실험계사",
+          "code": "가-BC 01",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "0687f3dee0748e",
+          "name": "특수동물사",
+          "code": "가-BC 02",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "129dcb15a5d485",
+          "name": "소동물사양실험시설",
+          "code": "가-BC 03",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "8796d002302d0b",
+          "name": "가금시험시설",
+          "code": "가-BC 04",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "04331f9018563c",
+          "name": "재래닭사육사",
+          "code": "가-BC 05",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "d7dd335b208d17",
+          "name": "동물기타시설",
+          "code": "가-BC 06",
+          "group": "동물사육",
+          "note": ""
+        },
+        {
+          "id": "53347cd3f17d4c",
+          "name": "미곡종합처리장",
+          "code": "가-BD 01",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "0879838f208834",
+          "name": "농산물집하장",
+          "code": "가-BD 02",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "0658bff46ae5b6",
+          "name": "농기계실험동",
+          "code": "가-BD 03",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "1bca87e04c3203",
+          "name": "목공실습실",
+          "code": "가-BD 04",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "f235090e26cf27",
+          "name": "바이오매스파일럿플랜트",
+          "code": "가-BD 05",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "306f51615af288",
+          "name": "바이오에너지파일럿플랜트",
+          "code": "가-BD 06",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "0307cbb843ac70",
+          "name": "목공창고",
+          "code": "가-BD 07",
+          "group": "농산업 가공",
+          "note": ""
+        },
+        {
+          "id": "a248fa97b9abda",
+          "name": "목공시설",
+          "code": "가-BD 08",
+          "group": "농산업 가공",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "naju",
+      "name": "나주실습장",
+      "address": "나주시 봉황면 황룡길 34",
+      "source": "https://agro.jnu.ac.kr/agrobio/10098/subview.do",
+      "directions": "https://agro.jnu.ac.kr/agrobio/15054/subview.do",
+      "units": [
+        {
+          "id": "ab0234aab49d68",
+          "name": "비닐하우스",
+          "code": "나-PH",
+          "group": "비닐하우스",
+          "note": "가설건축물"
+        },
+        {
+          "id": "4ac7c17c6770f2",
+          "name": "답작포-1",
+          "code": "나-RF 01",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "0b3c315c73e36b",
+          "name": "답작포-2",
+          "code": "나-RF 02",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "7876ed46d720f1",
+          "name": "답작포-3",
+          "code": "나-RF 03",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "dc8ab005175f0f",
+          "name": "답작포-4",
+          "code": "나-RF 04",
+          "group": "포장",
+          "note": "외곽 마을앞"
+        },
+        {
+          "id": "4e3a28768e0527",
+          "name": "답작포-5",
+          "code": "나-RF 05",
+          "group": "포장",
+          "note": "외곽 마을앞"
+        },
+        {
+          "id": "2f11d763cc783b",
+          "name": "답작포-6",
+          "code": "나-RF 06",
+          "group": "포장",
+          "note": "외곽 마을앞"
+        },
+        {
+          "id": "43c0e9c1c18727",
+          "name": "답작포-7",
+          "code": "나-RF 07",
+          "group": "포장",
+          "note": "연 실습포"
+        },
+        {
+          "id": "b300b8be703aba",
+          "name": "답작포-8",
+          "code": "나-RF 08",
+          "group": "포장",
+          "note": "수서생물 생태포"
+        },
+        {
+          "id": "f5751c2b02d06e",
+          "name": "전작포-1",
+          "code": "나-DF 01",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "48b0413630519a",
+          "name": "전작포-2",
+          "code": "나-DF 02",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "763bf9d569e71d",
+          "name": "전작포-3",
+          "code": "나-DF 03",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "af61b4821ee798",
+          "name": "전작포-4",
+          "code": "나-DF 04",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "a0b3352c06bf1f",
+          "name": "전작포-5",
+          "code": "나-DF 05",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "575e0fb7605d8d",
+          "name": "전작포-6",
+          "code": "나-DF 06",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "0ab874941c7ea1",
+          "name": "전작포-7",
+          "code": "나-DF 07",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "93b66c347b2324",
+          "name": "전작포-8",
+          "code": "나-DF 08",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "7f88280a757f1c",
+          "name": "전작포-9",
+          "code": "나-DF 09",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "dcc4076f12ac63",
+          "name": "전작포-10",
+          "code": "나-DF 10",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "4aea17958a9bbc",
+          "name": "전작포-11",
+          "code": "나-DF 11",
+          "group": "포장",
+          "note": "주말농장"
+        },
+        {
+          "id": "3b7659db641616",
+          "name": "과수포-1",
+          "code": "나-FF 01",
+          "group": "포장",
+          "note": "배 A",
+          "reported_crops": [
+            "배"
+          ]
+        },
+        {
+          "id": "a2ed62cb9b2312",
+          "name": "과수포-2",
+          "code": "나-FF 02",
+          "group": "포장",
+          "note": "배 B",
+          "reported_crops": [
+            "배"
+          ]
+        },
+        {
+          "id": "036c44f2f6b2c0",
+          "name": "과수포-3",
+          "code": "나-FF 03",
+          "group": "포장",
+          "note": "배 C",
+          "reported_crops": [
+            "배"
+          ]
+        },
+        {
+          "id": "20280dae7247a3",
+          "name": "과수포-4",
+          "code": "나-FF 04",
+          "group": "포장",
+          "note": "머루",
+          "reported_crops": [
+            "머루"
+          ]
+        },
+        {
+          "id": "629a5f9fdd163c",
+          "name": "과수포-5",
+          "code": "나-FF 05",
+          "group": "포장",
+          "note": "감나무",
+          "reported_crops": [
+            "감"
+          ]
+        },
+        {
+          "id": "d2aaf650ddcbb8",
+          "name": "사료작물포-1",
+          "code": "나-PF 01",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "6a103ddf354dd4",
+          "name": "사료작물포-2",
+          "code": "나-PF 02",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "82ceecf6af248d",
+          "name": "사료작물포-3",
+          "code": "나-PF 03",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "2c391b4c64e533",
+          "name": "사료작물포-4",
+          "code": "나-PF 04",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "a954c6473c4ccd",
+          "name": "사료작물포-5",
+          "code": "나-PF 05",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "36657f6bd579f3",
+          "name": "사료작물포-6",
+          "code": "나-PF 06",
+          "group": "포장",
+          "note": "정문 방목초지포"
+        },
+        {
+          "id": "c6346ba6caf143",
+          "name": "사료작물포-7",
+          "code": "나-PF 07",
+          "group": "포장",
+          "note": "뒤편 방목초지포"
+        },
+        {
+          "id": "ab363973dd39a3",
+          "name": "묘포",
+          "code": "나-TF 01",
+          "group": "포장",
+          "note": ""
+        },
+        {
+          "id": "cea9f791d04d01",
+          "name": "나주 농자재창고",
+          "code": "나-BA 01",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "755bb0120bbbaf",
+          "name": "나주 학생실습관",
+          "code": "나-BA 02",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "02d3aee493b14d",
+          "name": "나주 퇴비사",
+          "code": "나-BA 03",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "ac6745f31de1cb",
+          "name": "나주 과일선별저장고",
+          "code": "나-BA 04",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "0d2bce4b553dce",
+          "name": "나주 식물관정양수시설",
+          "code": "나-BA 05",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "6a07fa07cda500",
+          "name": "나주 LMO격리시설",
+          "code": "나-BA 06",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "199064f607396f",
+          "name": "나주 비닐하우스 시설",
+          "code": "나-BA 07",
+          "group": "식물관리",
+          "note": ""
+        },
+        {
+          "id": "e1f15549169b38",
+          "name": "나주 실습준비동",
+          "code": "나-BB 01",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "b6f76a62c35d87",
+          "name": "나주 관정펌프장",
+          "code": "나-BB 02",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "1d9a52afa9e455",
+          "name": "나주 실습숙소",
+          "code": "나-BB 03",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "078e39a6032714",
+          "name": "나주 우분탱크",
+          "code": "나-BB 04",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "af510da4dfa24c",
+          "name": "나주 시험한우사",
+          "code": "나-BB 05",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "f53adb8dbd403f",
+          "name": "나주 한우번식우사",
+          "code": "나-BB 06",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "a338fcf9d2a9a4",
+          "name": "나주 발효퇴비사",
+          "code": "나-BB 07",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "357dbe1c7012af",
+          "name": "나주 실습강의동",
+          "code": "나-BB 08",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "cd75f98c2c96b4",
+          "name": "나주 실습장비보관창고",
+          "code": "나-BB 10",
+          "group": "동물관리",
+          "note": ""
+        },
+        {
+          "id": "07ac2039866de3",
+          "name": "나주 차단방역시설",
+          "code": "나-BB 11",
+          "group": "동물관리",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}
