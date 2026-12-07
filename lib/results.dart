@@ -6,13 +6,13 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const paper = Color(0xfff5faed);
-const ink = Color(0xff26352a);
-const accent = Color(0xff465f3c);
-const tint = Color(0xffd8edab);
+const paper = Color(0xfff6f8f6);
+const ink = Color(0xff17241f);
+const accent = Color(0xff0f6e56);
+const tint = Color(0xffdcf2ea);
 const cream = Color(0xfffbf3df);
-const muted = Color(0xff586552);
-const edge = Color(0xffdce4d5);
+const muted = Color(0xff56645e);
+const edge = Color(0xffe0e7e3);
 const secondaryText = TextStyle(color: muted, height: 1.5, fontSize: 14);
 const caption = TextStyle(color: muted, height: 1.5, fontSize: 12);
 const sectionHeading = TextStyle(
@@ -426,63 +426,59 @@ class _LiveResult extends StatelessWidget {
         diagnosis == null ? '찾은 잎 영역 · 사진 전체' : '분석한 영역 · 사진 전체',
       _ => '잎 영역을 찾지 못했어요',
     };
-    final choose = Column(
+    final retake = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FilledButton.icon(
-          onPressed: onChoose,
-          icon: const Icon(Icons.add_photo_alternate_outlined, size: 20),
-          label: const Text('다른 사진 선택'),
+          onPressed: onCamera,
+          icon: const Icon(Icons.photo_camera_outlined, size: 20),
+          label: const Text('다시 촬영'),
         ),
         TextButton.icon(
-          onPressed: onCamera,
-          icon: const Icon(Icons.photo_camera_outlined, size: 19),
-          label: const Text('다시 촬영'),
+          onPressed: onChoose,
+          icon: const Icon(Icons.add_photo_alternate_outlined, size: 19),
+          label: const Text('다른 사진 선택'),
         ),
       ],
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeading(
-          held
-              ? '판정 보류'
-              : diagnosis == null
-                  ? '잎 영역 확인'
-                  : '살펴본 결과',
-          '',
-        ),
-        const SizedBox(height: 16),
         if (held) ...[
           Panel(
             color: cream,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Icon(
-                  Icons.info_outline_rounded,
-                  size: 22,
-                  color: Color(0xff7d6237),
-                  semanticLabel: '보류 안내',
-                ),
-                const SizedBox(height: 8),
+                const PageHeading('한 번 더 찍어 주세요', '확실하지 않아 병명을 말하지 않았어요.'),
+                const SizedBox(height: 10),
                 Text(
                   diagnosis?['message']?.toString() ??
                       '잎이 잘 보이는 사진으로 다시 시도해 주세요.',
                   style: const TextStyle(
                     color: ink,
-                    fontSize: 16,
-                    height: 1.55,
+                    fontSize: 15,
+                    height: 1.5,
                   ),
                 ),
                 const SizedBox(height: 14),
-                choose,
+                retake,
               ],
             ),
           ),
           const SizedBox(height: 12),
+        ] else if (first != null) ...[
+          _Verdict(first: first, healthy: guide?['kind'] == 'healthy'),
+          const SizedBox(height: 12),
+          if (guide != null && guide!['label'] == first['label']) ...[
+            CarePanel(guide!, compact: true),
+            const SizedBox(height: 12),
+          ],
+        ] else ...[
+          const PageHeading('잎 영역 확인', ''),
+          const SizedBox(height: 16),
         ],
-        if (location != null || first != null)
+        if (location != null)
           Panel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -505,51 +501,9 @@ class _LiveResult extends StatelessWidget {
                     const Text('잎 한 장이 보이도록 가까이 찍어 주세요.', style: secondaryText),
                   ],
                 ],
-                if (first != null) ...[
-                  if (location != null)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12),
-                      child: Divider(height: 1, color: edge),
-                    ),
-                  const Text('첫 후보', style: caption),
-                  const SizedBox(height: 3),
-                  Text(
-                    first['name'].toString(),
-                    style: const TextStyle(
-                      fontSize: 22,
-                      height: 1.35,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -.7,
-                      color: ink,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    '모델 점수 ${percent(first['score'])}',
-                    style: const TextStyle(
-                      color: accent,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                    ),
-                  ),
-                  if (guesses.length > 1) ...[
-                    const SizedBox(height: 12),
-                    const Divider(height: 1, color: edge),
-                    const SizedBox(height: 8),
-                    const Text('함께 나온 후보', style: caption),
-                    _ScoreList(items: guesses.skip(1).toList()),
-                  ],
-                ],
               ],
             ),
           ),
-        if (!held &&
-            first != null &&
-            guide != null &&
-            guide!['label'] == first['label']) ...[
-          const SizedBox(height: 12),
-          CarePanel(guide!),
-        ],
         if ((first != null || held) && onCatalog != null) ...[
           const SizedBox(height: 10),
           OutlinedButton(
@@ -566,6 +520,14 @@ class _LiveResult extends StatelessWidget {
             children: [
               _ScoreList(items: guesses),
             ],
+          ),
+        if (!held && first != null)
+          ExpansionTile(
+            shape: const Border(),
+            collapsedShape: const Border(),
+            tilePadding: const EdgeInsets.symmetric(horizontal: 5),
+            title: const Text('모델 점수와 다른 후보'),
+            children: [_ScoreList(items: guesses.isEmpty ? [first] : guesses)],
           ),
         if (original case final raw?)
           ExpansionTile(
@@ -604,15 +566,57 @@ class _LiveResult extends StatelessWidget {
               ),
             ],
           ),
-        if (!held) ...[const SizedBox(height: 13), choose],
+        if (!held) ...[const SizedBox(height: 13), retake],
       ],
     );
   }
 }
 
+class _Verdict extends StatelessWidget {
+  const _Verdict({required this.first, required this.healthy});
+  final JsonMap first;
+  final bool healthy;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = healthy ? const Color(0xff085041) : const Color(0xff712b13);
+    final score = first['score'];
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: healthy ? tint : const Color(0xfffaece7),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(healthy ? '정상으로 보여요' : '병해 의심',
+              style: TextStyle(color: color, fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(
+            first['name'].toString(),
+            style: TextStyle(
+              color: color,
+              fontSize: 25,
+              height: 1.3,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(score is num && score >= .9 ? '일치도 높음' : '일치도 보통',
+              style: TextStyle(color: color, fontSize: 14)),
+        ],
+      ),
+    );
+  }
+}
+
 class CarePanel extends StatelessWidget {
-  const CarePanel(this.guide);
+  const CarePanel(this.guide, {super.key, this.compact = false});
   final JsonMap guide;
+
+  /// 진단 결과에서는 관리 방법만 펼치고 나머지는 접어 둔다.
+  final bool compact;
 
   Future<void> openSource(BuildContext context, Uri link) async {
     try {
@@ -628,6 +632,17 @@ class CarePanel extends StatelessWidget {
       );
     }
   }
+
+  List<Widget> _section(String key, String title) => [
+        const SizedBox(height: 13),
+        Text(title,
+            style: const TextStyle(fontWeight: FontWeight.w700, color: ink)),
+        for (final line in (guide[key] as List).whereType<String>())
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(line, style: secondaryText),
+          ),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -649,23 +664,35 @@ class CarePanel extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
             header: true,
-            child: Text(guide['kind'] == 'healthy' ? '정상 잎 안내' : '첫 후보 살펴보기',
+            child: Text(
+                guide['kind'] == 'healthy'
+                    ? '정상 잎 안내'
+                    : compact
+                        ? '지금 할 일'
+                        : '첫 후보 살펴보기',
                 style: sectionHeading)),
         const SizedBox(height: 6),
         if (!disease)
           Text(guide['message'] as String, style: secondaryText)
         else ...[
-          Text(guide['name_ko'] as String, style: secondaryText),
-          for (final section in sections.entries) ...[
-            const SizedBox(height: 13),
-            Text(section.value,
-                style:
-                    const TextStyle(fontWeight: FontWeight.w700, color: ink)),
-            for (final line in (guide[section.key] as List).whereType<String>())
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(line, style: secondaryText),
-              ),
+          if (!compact) ...[
+            Text(guide['name_ko'] as String, style: secondaryText),
+            for (final section in sections.entries)
+              ..._section(section.key, section.value),
+          ] else ...[
+            ..._section('management', '관리 방법'),
+            ExpansionTile(
+              title: const Text('증상 · 원인 · 예방 보기', style: secondaryText),
+              tilePadding: EdgeInsets.zero,
+              shape: const Border(),
+              collapsedShape: const Border(),
+              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final section in sections.entries)
+                  if (section.key != 'management')
+                    ..._section(section.key, section.value),
+              ],
+            ),
           ],
           const SizedBox(height: 13),
           const Divider(height: 1, color: edge),

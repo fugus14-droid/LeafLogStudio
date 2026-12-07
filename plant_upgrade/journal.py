@@ -291,8 +291,8 @@ def me(request: Request):
 @router.post("/register", dependencies=[Depends(check_write)], status_code=201)
 def register(data: Credentials, request: Request, response: Response):
     email = credentials_key(data, request, "register")
-    if len(data.password) < 15:
-        raise failure(422, "비밀번호는 15자 이상으로 정해 주세요. 공백도 쓸 수 있어요.")
+    if len(data.password) < 8:
+        raise failure(422, "비밀번호는 8자 이상으로 정해 주세요. 공백도 쓸 수 있어요.")
     salt = secrets.token_bytes(16)
     hashed = password_hash(data.password, salt)
     with database() as db:

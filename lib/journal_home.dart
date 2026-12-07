@@ -8,6 +8,17 @@ import 'journal_client.dart';
 import 'journal_editor.dart';
 import 'results.dart';
 
+const changes = ['좋아짐', '비슷', '번짐'];
+final _changeTag = RegExp(r'^\[변화: ([^\]]+)\]\s*');
+
+/// 사용자가 고른 변화는 서버 구조를 바꾸지 않고 메모 앞머리에 남긴다.
+String? changeOf(String memo) => _changeTag.firstMatch(memo)?.group(1);
+
+String withChange(String memo, String change) {
+  final text = '[변화: $change] ${memo.replaceFirst(_changeTag, '')}'.trim();
+  return text.length > 2000 ? text.substring(0, 2000) : text;
+}
+
 class JournalHome extends StatefulWidget {
   const JournalHome({super.key, required this.api, this.draft});
   final JournalApi api;
@@ -354,7 +365,7 @@ class _AccountGateState extends State<AccountGate> {
               ],
               onSubmitted: (_) => submit(),
               decoration: formLabel('비밀번호').copyWith(
-                helperText: registering ? '15자 이상 · 공백 사용 가능' : null,
+                helperText: registering ? '8자 이상 · 공백 사용 가능' : null,
                 suffixIcon: IconButton(
                   tooltip: visible ? '비밀번호 가리기' : '비밀번호 보기',
                   onPressed: () => setState(() => visible = !visible),
@@ -503,6 +514,65 @@ class _JournalDetailState extends State<JournalDetail> {
     if (id != null && mounted) await load();
   }
 
+  Future<void> markChange(JsonMap v, String change) async {
+    try {
+      await widget.api.json('PATCH', 'visits/${v['id']}', {
+        'day': v['day'] as String,
+        'memo': withChange(v['memo'] as String, change),
+      });
+      await load();
+    } catch (e) {
+      if (mounted) setState(() => error = e.toString());
+    }
+  }
+
+  Widget changeCard(List<JsonMap> photos) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  for (final v in [photos[1], photos[0]])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Column(
+                          children: [
+                            PrivatePicture(
+                              key: ValueKey(v['id']),
+                              api: widget.api,
+                              id: v['id'] as String,
+                              label: '${v['day']} 비교 사진',
+                              height: 140,
+                            ),
+                            Text(v['day'] as String, style: caption),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Text('어떻게 달라졌나요?', style: sectionHeading),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final change in changes)
+                    ChoiceChip(
+                      label: Text(change),
+                      selected: changeOf(photos[0]['memo'] as String) == change,
+                      onSelected: (_) => markChange(photos[0], change),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+
   Future<void> edit(JsonMap v) async {
     String memo = v['memo'] as String;
     DateTime date = DateTime.parse(v['day'] as String);
@@ -625,8 +695,10 @@ class _JournalDetailState extends State<JournalDetail> {
                   FilledButton.icon(
                     onPressed: add,
                     icon: const Icon(Icons.add_a_photo_outlined),
-                    label: const Text('같은 잎에 기록 추가'),
+                    label: const Text('같은 잎 다시 찍기'),
                   ),
+                  const SizedBox(height: 12),
+                  if (photos.length > 1) changeCard(photos),
                   if (photos.length > 1)
                     OutlinedButton(
                       onPressed: () => Navigator.push<void>(
@@ -636,7 +708,7 @@ class _JournalDetailState extends State<JournalDetail> {
                               CompareVisits(api: widget.api, entries: photos),
                         ),
                       ),
-                      child: const Text('두 날짜 사진 비교'),
+                      child: const Text('다른 날짜끼리 비교'),
                     )
                   else
                     const Padding(
