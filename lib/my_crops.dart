@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'journal_client.dart';
 import 'journal_editor.dart';
 import 'journal_home.dart';
+import 'motion.dart';
 import 'results.dart';
 
 /// 병해 후보가 나온(또는 보류된) 잎은 이 날수가 지나면 다시 보자고 알린다.
@@ -116,7 +117,7 @@ class _MyCropsState extends State<MyCrops> {
     if (mounted) await load();
   }
 
-  /// 로그인, 장소, 지난 진단은 기존 일지 화면에서 다룬다.
+  /// 지난 진단, 장소, 로그아웃은 기존 일지 화면에서 다룬다.
   Future<void> openAll() => open(Scaffold(
         appBar: AppBar(title: const Text('전체 기록')),
         body: SafeArea(
@@ -126,6 +127,8 @@ class _MyCropsState extends State<MyCrops> {
           ),
         ),
       ));
+
+  Future<void> openLogin() => open(LoginPage(api: widget.api));
 
   Future<void> openLeaf(String id) => open(JournalDetail(
         api: widget.api,
@@ -160,21 +163,31 @@ class _MyCropsState extends State<MyCrops> {
           TextButton(onPressed: load, child: const Text('다시 연결')),
         ],
         if (!signedIn) ...[
-          FilledButton.icon(
-            onPressed: widget.onCapture,
-            icon: const Icon(Icons.photo_camera_rounded),
-            label: const Text('잎 촬영해서 진단하기'),
-          ),
-          const SizedBox(height: 12),
           Panel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text('로그인하면 작물별 사진과 변화를 모아 볼 수 있어요.',
-                    style: secondaryText),
-                TextButton(onPressed: openAll, child: const Text('로그인 · 회원가입')),
+                const Icon(Icons.lock_outline_rounded, size: 34, color: accent),
+                const SizedBox(height: 10),
+                const Text('내 작물은 로그인 후에 쓸 수 있어요',
+                    style: sectionHeading, textAlign: TextAlign.center),
+                const SizedBox(height: 6),
+                const Text('작물별 사진을 모으고, 며칠 뒤 달라진 점을 비교해요.',
+                    style: secondaryText, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                PressScale(
+                  child: FilledButton(
+                    onPressed: openLogin,
+                    child: const Text('로그인하고 시작하기'),
+                  ),
+                ),
               ],
             ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: widget.onCapture,
+            child: const Text('저장 없이 진단만 해보기'),
           ),
         ] else ...[
           if (due.isNotEmpty) ...[
@@ -235,7 +248,8 @@ class _CropCard extends StatelessWidget {
       LeafState.unknown => ('확인 필요', muted),
     };
     final visit = crop.photoVisit;
-    return Material(
+    return PressScale(
+        child: Material(
       color: Colors.white,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: edge),
@@ -260,6 +274,6 @@ class _CropCard extends StatelessWidget {
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
-    );
+    ));
   }
 }

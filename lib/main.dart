@@ -16,6 +16,7 @@ import 'salpimi.dart';
 import 'journal_client.dart';
 import 'journal_home.dart';
 import 'my_crops.dart';
+import 'motion.dart';
 import 'crop_catalog.dart';
 
 enum Screen { journal, diagnose, catalog, examples, evaluation }
@@ -232,11 +233,17 @@ class _LeafPageState extends State<LeafPage> {
     if (analyze && mounted) await predict();
   }
 
-  /// 가운데 촬영 버튼. 진단 화면에서 다시 누르면 새 사진을 찍는다.
-  void capture() {
-    final fresh = screen == Screen.diagnose || photo == null;
+  /// 촬영 탭은 화면만 연다. 탭 안에서 다시 누르면 이전 사진을 비운다.
+  void openCaptureTab() {
+    if (screen == Screen.diagnose && !busy) {
+      setState(() {
+        photo = null;
+        live = null;
+        error = null;
+        diagnosisNotice = null;
+      });
+    }
     openScreen(Screen.diagnose);
-    if (fresh) unawaited(choosePhoto(camera: true));
   }
 
   Future<void> reanalyzeRegion(Rect box) async {
@@ -411,7 +418,9 @@ class _LeafPageState extends State<LeafPage> {
         bottomNavigationBar: NavigationBar(
           selectedIndex: screen.index < 3 ? screen.index : 1,
           onDestinationSelected: (index) =>
-              index == 1 ? capture() : openScreen(Screen.values[index]),
+              index == 1
+                  ? openCaptureTab()
+                  : openScreen(Screen.values[index]),
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.yard_outlined),
@@ -445,7 +454,7 @@ class _LeafPageState extends State<LeafPage> {
                     explicitChildNodes: true,
                     child: switch (screen) {
                       Screen.diagnose => buildDiagnosis(),
-                      Screen.journal => MyCrops(api: journal, onCapture: capture),
+                      Screen.journal => MyCrops(api: journal, onCapture: openCaptureTab),
                       Screen.catalog => CropCatalog(
                           api: journal,
                           initialLabel: catalogLabel,
@@ -768,8 +777,7 @@ class _CaptureCard extends StatelessWidget {
   const _CaptureCard({required this.onTap});
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
+  Widget build(BuildContext context) => PressScale(
         child: Material(
           color: accent,
           borderRadius: BorderRadius.circular(22),

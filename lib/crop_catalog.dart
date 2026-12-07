@@ -1,9 +1,9 @@
 // Keep Material available on the supported older Flutter SDKs.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'motion.dart';
 import 'results.dart';
 import 'journal_client.dart';
 
@@ -19,6 +19,70 @@ class _CropCatalogState extends State<CropCatalog> {
   late Future<List<JsonMap>> catalog;
   bool openedInitial = false;
   String? chosenCrop;
+  bool? chosenHealthy;
+
+  Future<void> openFilter(Set<String> crops) => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (_) => StatefulBuilder(
+          builder: (sheet, refresh) {
+            void pick(VoidCallback change) {
+              setState(change);
+              refresh(() {});
+            }
+
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('작물', style: sectionHeading),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final crop in <String?>[null, ...crops])
+                          ChoiceChip(
+                            label: Text(crop ?? '전체'),
+                            selected: chosenCrop == crop,
+                            onSelected: (_) => pick(() => chosenCrop = crop),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    const Text('종류', style: sectionHeading),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final (value, name) in const [
+                          (null, '전체'),
+                          (false, '병해'),
+                          (true, '정상'),
+                        ])
+                          ChoiceChip(
+                            label: Text(name),
+                            selected: chosenHealthy == value,
+                            onSelected: (_) =>
+                                pick(() => chosenHealthy = value),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(sheet),
+                      child: const Text('결과 보기'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
   @override
   void initState() {
     super.initState();
@@ -111,34 +175,51 @@ class _CropCatalogState extends State<CropCatalog> {
       }
       final crops = entries.map((e) => e['crop'] as String).toSet();
       final visible = entries
-          .where((e) => chosenCrop == null || e['crop'] == chosenCrop)
+          .where((e) =>
+              (chosenCrop == null || e['crop'] == chosenCrop) &&
+              (chosenHealthy == null ||
+                  (object(e['guide'])?['kind'] == 'healthy') == chosenHealthy))
           .toList();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const PageHeading('병해 도감', '사진을 보고 비슷한 증상을 골라 보세요.'),
           const SizedBox(height: 14),
-          // 한 줄로 두고 옆으로 민다. PC 시연에서도 마우스로 끌 수 있게 한다.
-          ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context)
-                .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final crop in <String?>[null, ...crops])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(crop ?? '전체'),
-                        selected: chosenCrop == crop,
-                        onSelected: (_) => setState(() => chosenCrop = crop),
-                      ),
-                    ),
-                ],
+          Row(
+            children: [
+              PressScale(
+                child: OutlinedButton.icon(
+                  onPressed: () => openFilter(crops),
+                  icon: const Icon(Icons.tune_rounded, size: 19),
+                  label: const Text('필터'),
+                ),
               ),
-            ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    if (chosenCrop case final crop?)
+                      InputChip(
+                        label: Text(crop),
+                        onDeleted: () => setState(() => chosenCrop = null),
+                      ),
+                    if (chosenHealthy case final healthy?)
+                      InputChip(
+                        label: Text(healthy ? '정상' : '병해'),
+                        onDeleted: () => setState(() => chosenHealthy = null),
+                      ),
+                  ],
+                ),
+              ),
+              Text('${visible.length}개', style: secondaryText),
+            ],
           ),
+          if (visible.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 16),
+              child: Text('조건에 맞는 항목이 없어요.', style: secondaryText),
+            ),
           const SizedBox(height: 16),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -176,7 +257,8 @@ class _EntryCard extends StatelessWidget {
     // 카드에서는 괄호 안 영문명을 빼고 보여준다.
     final name =
         (entry['name'] as String).replaceAll(RegExp(r'\s*\([^)]*\)'), '');
-    return Material(
+    return PressScale(
+        child: Material(
       color: Colors.white,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: edge),
@@ -226,6 +308,6 @@ class _EntryCard extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }
