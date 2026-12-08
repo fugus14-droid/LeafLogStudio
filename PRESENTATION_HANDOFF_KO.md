@@ -139,6 +139,64 @@ $env:LEAF_DEV_ALLOW_HTTP="1"; .\.venv\Scripts\python.exe -m uvicorn plant_upgrad
 - 새 결과 화면의 모습, 휴대폰 촬영부터 저장까지의 흐름은 눈으로 확인하지 못했습니다. 리허설에서 확인해 주세요.
 - 기획서의 FR-01~47 전체 대조는 하지 않았습니다.
 
-## 10. 팀원 PC에서 실행하려면
+## 10. PR을 받은 팀원이 할 일
 
-이 변경(화면 수정, 새 모델 `results/A_extra_field_data.keras`, 설정)은 `feat/colab-retrain` 브랜치에 있습니다. 팀 저장소에서 이 브랜치를 받아야 같은 결과가 나옵니다 (`main`에는 아직 없습니다).
+### 1) PR 확인 후 merge
+
+https://github.com/fugus14-droid/LeafLogStudio/pull/1 에서 **Merge pull request**를 누릅니다.
+
+### 2) 내 PC에 받기
+
+저장하지 않은 작업이 있으면 먼저 커밋해 둡니다. 프로젝트 폴더에서 실행합니다.
+
+```powershell
+git switch main
+```
+
+```powershell
+git pull
+```
+
+git으로 받은 폴더가 아니라면 새로 받습니다.
+
+```powershell
+git clone https://github.com/fugus14-droid/LeafLogStudio.git
+```
+
+### 3) 화면 새로 빌드
+
+웹 빌드는 저장소에 없습니다. **이 단계를 건너뛰면 예전 화면이 뜹니다.**
+
+```powershell
+flutter pub get
+```
+
+```powershell
+flutter build web --release
+```
+
+### 4) 점검
+
+서버 패키지가 설치된 Python 환경에서 실행합니다. 마지막에 "예시 사진 4장 ... 확인 완료"가 나오면 정상입니다.
+
+```powershell
+python run_codex.py --current-env --check
+```
+
+### 5) 실행
+
+```powershell
+python run_codex.py --current-env
+```
+
+### 6) 직접 써 보기
+
+- 회원가입합니다. 계정은 각자 PC에 따로 저장됩니다.
+- `demo/photo_originals/`의 05번 사진을 진단하고 내 작물에 저장합니다.
+- 같은 잎에 사진을 한 번 더 저장해 비교합니다.
+- 위 3번 항목의 시연 순서를 한 번 그대로 해 봅니다.
+
+### 막힐 수 있는 부분
+
+- **모델을 못 불러온다는 오류:** 새 모델은 Keras 3.16에서 저장했습니다. 버전이 낮으면 `python -m pip install -U keras` 후 다시 실행합니다. 팀원 환경에서는 확인하지 못했습니다.
+- **Flutter가 없는 경우:** 3번을 할 수 없으므로, 빌드한 PC에서 외부 주소(2번 항목 참고)를 열어 접속합니다.
