@@ -15,9 +15,11 @@ import 'results.dart';
 import 'salpimi.dart';
 import 'journal_client.dart';
 import 'journal_home.dart';
+import 'my_crops.dart';
+import 'motion.dart';
 import 'crop_catalog.dart';
 
-enum Screen { diagnose, journal, catalog, examples, evaluation }
+enum Screen { journal, diagnose, catalog, evaluation }
 
 void main() => runApp(const LeafApp());
 
@@ -48,8 +50,8 @@ class LeafApp extends StatelessWidget {
           filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
               minimumSize: const Size(0, 53),
-              backgroundColor: tint,
-              foregroundColor: ink,
+              backgroundColor: accent,
+              foregroundColor: Colors.white,
               textStyle: const TextStyle(
                 fontFamily: 'LeafSans',
                 fontWeight: FontWeight.w700,
@@ -62,7 +64,7 @@ class LeafApp extends StatelessWidget {
           ),
           navigationBarTheme: const NavigationBarThemeData(
             backgroundColor: Colors.white,
-            indicatorColor: Color(0xffe6f1d7),
+            indicatorColor: tint,
             surfaceTintColor: Colors.transparent,
             height: 66,
           ),
@@ -79,8 +81,7 @@ class LeafPage extends StatefulWidget {
 }
 
 class _LeafPageState extends State<LeafPage> {
-  Screen screen = Screen.diagnose;
-  List<JsonMap> examples = [];
+  Screen screen = Screen.journal;
   JsonMap? evaluation;
   Map<String, String> crops = {};
   int? classCount;
@@ -92,14 +93,12 @@ class _LeafPageState extends State<LeafPage> {
   String? error;
   String? diagnosisNotice;
   String? catalogLabel;
-  String? exampleError;
   bool ready = false;
   bool roiReady = false;
   bool checking = true;
   bool busy = false;
   bool picking = false;
   final scroll = ScrollController();
-  int exampleIndex = 1;
   late final JournalApi journal = JournalApi(endpoint);
 
   Uri endpoint(String path) {
@@ -116,26 +115,8 @@ class _LeafPageState extends State<LeafPage> {
   void initState() {
     super.initState();
     if (kIsWeb && Uri.base.fragment == 'evaluation') screen = Screen.evaluation;
-    unawaited(loadExamples());
     unawaited(loadEvaluation());
     unawaited(refreshServer());
-  }
-
-  Future<void> loadExamples() async {
-    try {
-      final bundle = object(
-        jsonDecode(await rootBundle.loadString('assets/replay_results.json')),
-      )!;
-      final records = objects(bundle['examples']);
-      if (!mounted) return;
-      setState(() {
-        examples = records;
-        exampleIndex = records.length > 1 ? 1 : 0;
-        if (records.isEmpty) exampleError = '저장된 예시가 없어요.';
-      });
-    } catch (_) {
-      if (mounted) setState(() => exampleError = '저장된 예시를 불러오지 못했어요.');
-    }
   }
 
   Future<void> loadEvaluation() async {
@@ -198,6 +179,7 @@ class _LeafPageState extends State<LeafPage> {
       picking = true;
       error = null;
     });
+    var analyze = false;
     try {
       final file = camera
           ? await capturePhoto(context)
@@ -217,6 +199,7 @@ class _LeafPageState extends State<LeafPage> {
         diagnosisNotice = null;
       });
       backToTop();
+      analyze = true;
     } catch (_) {
       if (mounted)
         setState(
@@ -226,6 +209,20 @@ class _LeafPageState extends State<LeafPage> {
     } finally {
       if (mounted) setState(() => picking = false);
     }
+    if (analyze && mounted) await predict();
+  }
+
+  /// 촬영 탭은 화면만 연다. 탭 안에서 다시 누르면 이전 사진을 비운다.
+  void openCaptureTab() {
+    if (screen == Screen.diagnose && !busy) {
+      setState(() {
+        photo = null;
+        live = null;
+        error = null;
+        diagnosisNotice = null;
+      });
+    }
+    openScreen(Screen.diagnose);
   }
 
   Future<void> reanalyzeRegion(Rect box) async {
@@ -364,7 +361,7 @@ class _LeafPageState extends State<LeafPage> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          leading: screen == Screen.examples || screen == Screen.evaluation
+          leading: screen == Screen.evaluation
               ? BackButton(onPressed: () => openScreen(Screen.diagnose))
               : null,
           elevation: 0,
@@ -398,19 +395,25 @@ class _LeafPageState extends State<LeafPage> {
           ),
         ),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: screen.index < 3 ? screen.index : 0,
-          onDestinationSelected: (index) => openScreen(Screen.values[index]),
+          selectedIndex: screen.index < 3 ? screen.index : 1,
+          onDestinationSelected: (index) =>
+              index == 1
+                  ? openCaptureTab()
+                  : openScreen(Screen.values[index]),
           destinations: const [
             NavigationDestination(
-              icon: Icon(Icons.photo_camera_outlined),
-              label: '진단',
+              icon: Icon(Icons.yard_outlined),
+              label: '내 작물',
             ),
             NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              label: '관찰 기록',
+              icon: CircleAvatar(
+                radius: 20,
+                backgroundColor: accent,
+                child: Icon(Icons.photo_camera_rounded, color: Colors.white),
+              ),
+              label: '촬영',
             ),
-            NavigationDestination(
-                icon: Icon(Icons.eco_outlined), label: '병해 도감'),
+            NavigationDestination(icon: Icon(Icons.eco_outlined), label: '도감'),
           ],
         ),
         body: SafeArea(
@@ -430,12 +433,11 @@ class _LeafPageState extends State<LeafPage> {
                     explicitChildNodes: true,
                     child: switch (screen) {
                       Screen.diagnose => buildDiagnosis(),
-                      Screen.journal => JournalHome(api: journal),
+                      Screen.journal => MyCrops(api: journal, onCapture: openCaptureTab),
                       Screen.catalog => CropCatalog(
                           api: journal,
                           initialLabel: catalogLabel,
                         ),
-                      Screen.examples => buildExamples(),
                       Screen.evaluation => EvaluationView(report: evaluation),
                     },
                   ),
@@ -558,54 +560,55 @@ class _LeafPageState extends State<LeafPage> {
             label: Text(!ready && roiReady ? '잎 영역 확인' : '진단하기'),
           ),
         ] else ...[
-          const PageHeading('어떤 잎을 살펴볼까요?', ''),
-          const SizedBox(height: 16),
-          const _ShootingExample(),
-          const SizedBox(height: 15),
           const Row(
             children: [
+              Expanded(child: PageHeading('잎이 아픈가요?', '사진 한 장으로 살펴볼게요.')),
               Salpimi(size: 67),
-              SizedBox(width: 11),
-              Expanded(
-                child: Text(
-                  '잎 한 장이 크게 보이게 찍어 주세요.',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16.5,
-                    color: ink,
-                    height: 1.45,
-                  ),
-                ),
-              ),
             ],
           ),
           const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: picking ? null : choosePhoto,
-            icon: const Icon(Icons.add_photo_alternate_outlined, size: 21),
-            label: const Text('사진 선택'),
-          ),
-          TextButton.icon(
-            onPressed: picking ? null : () => choosePhoto(camera: true),
-            icon: const Icon(Icons.photo_camera_outlined, size: 20),
-            label: const Text('카메라로 찍기'),
-          ),
-          const Text(
-            'JPG · PNG · WebP  /  최대 10MB',
-            textAlign: TextAlign.center,
-            style: caption,
-          ),
+          if (crops.isNotEmpty)
+            DropdownButtonFormField<String>(
+              key: ValueKey(crop),
+              initialValue: crop,
+              decoration: const InputDecoration(
+                labelText: '작물',
+                helperText: '작물을 고르면 훨씬 정확해요',
+                helperStyle: TextStyle(color: accent, fontSize: 13),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                const DropdownMenuItem(value: '', child: Text('작물 모름')),
+                for (final item in crops.entries)
+                  DropdownMenuItem(value: item.key, child: Text(item.value)),
+              ],
+              onChanged: (v) => setState(() => crop = v ?? ''),
+            ),
           const SizedBox(height: 12),
-          const Text(
-            '로그인 중에는 완료된 진단이 내 진단 기록에 저장돼요. ‘이 잎 기록하기’는 별도의 관찰 일지를 만들어요.',
-            style: caption,
-            textAlign: TextAlign.center,
+          _CaptureCard(
+            onTap: picking ? null : () => choosePhoto(camera: true),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: picking ? null : choosePhoto,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(0, 53),
+              backgroundColor: Colors.white,
+              side: const BorderSide(color: edge),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            icon: const Icon(Icons.add_photo_alternate_outlined, size: 21),
+            label: const Text('앨범에서 선택'),
           ),
         ],
         if (!busy && image != null && result != null)
           FilledButton.icon(
             icon: const Icon(Icons.bookmark_add_outlined),
-            label: const Text('이 잎 기록하기'),
+            label: const Text('내 작물에 저장'),
             onPressed: () {
               final draft = JournalPhoto(
                 image,
@@ -630,11 +633,19 @@ class _LeafPageState extends State<LeafPage> {
               );
             },
           ),
+        if (!busy && image != null && result != null)
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Text(
+              '저장해 두면 정상이 아닌 잎은 3일 뒤 ‘다시 볼 잎’에 표시돼요.',
+              style: caption,
+              textAlign: TextAlign.center,
+            ),
+          ),
         if (!busy && image == null)
-          TextButton.icon(
-            onPressed: () => openScreen(Screen.examples),
-            icon: const Icon(Icons.photo_library_outlined),
-            label: const Text('토마토 촬영 예시 보기'),
+          const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: _ShotTips(),
           ),
         if (!busy && !checking && !ready) ...[
           const SizedBox(height: 12),
@@ -657,31 +668,30 @@ class _LeafPageState extends State<LeafPage> {
             shape: const Border(),
             collapsedShape: const Border(),
             title: const Text('지원 작물 · 진단 한계', style: secondaryText),
-            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
             childrenPadding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
             children: [
-              if (ready && crops.isNotEmpty) ...[
-                Text(
-                  '지원 작물 ${crops.length}종${classCount == null ? '' : ' · 정상·병해 ${classCount}개 항목'}',
-                  style: sectionHeading,
-                ),
-                Text(crops.values.join(', '), style: secondaryText),
-                const SizedBox(height: 8),
-              ] else
-                const Text('모델이 연결되면 지원 작물을 확인할 수 있어요.', style: secondaryText),
-              if (threshold != null)
-                Text(
-                  '첫 후보 점수가 ${percent(threshold, 0)} 미만이면 판정을 보류해요.',
-                  style: secondaryText,
-                ),
-              const Text(
-                '단순한 배경의 PlantVillage 잎 사진으로 학습했어요. 밭에서 찍은 사진은 결과가 달라질 수 있어요. 목록에 없는 작물이나 병해도 학습한 후보로 표시될 수 있어요.',
-                style: secondaryText,
+              _Note(
+                icon: Icons.eco_outlined,
+                title: ready && crops.isNotEmpty
+                    ? '작물 ${crops.length}종을 살펴요'
+                    : '모델이 연결되면 지원 작물을 보여드려요',
+                body: crops.values.join(' · '),
               ),
-              const SizedBox(height: 6),
-              const Text(
-                '진단만 한 사진은 보관하지 않아요. 로그인 후 내 일지에 저장을 누른 사진은 계정에 보관해요.',
-                style: secondaryText,
+              const _Note(
+                icon: Icons.wb_sunny_outlined,
+                title: '틀릴 수 있는 경우',
+                body: '밭에서 찍은 사진이나 목록에 없는 병해는 틀릴 수 있어요.',
+              ),
+              if (threshold != null)
+                _Note(
+                  icon: Icons.help_outline_rounded,
+                  title: '확실하지 않으면 보류해요',
+                  body: '일치도가 ${percent(threshold, 0)}보다 낮으면 병명을 말하지 않아요.',
+                ),
+              const _Note(
+                icon: Icons.lock_outline_rounded,
+                title: '사진 보관',
+                body: '사진은 내 작물에 저장을 누를 때만 보관해요. 로그인 중에는 진단 결과가 기록에 남아요.',
               ),
             ],
           ),
@@ -689,123 +699,74 @@ class _LeafPageState extends State<LeafPage> {
       ],
     );
   }
-
-  Widget buildExamples() {
-    if (exampleError case final message?) return Text(message);
-    if (examples.isEmpty) return const LinearProgressIndicator();
-    final item = examples[exampleIndex];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const PageHeading('예시 사진', '같은 토마토 병해가 잎 사진과 현장 사진에서 어떻게 보이는지 확인해요.'),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (var i = 0; i < examples.length; i++)
-              ChoiceChip(
-                label: Text(
-                  examples[i]['dataset'] == 'PlantDoc' ? '줄기·배경 포함' : '잎 한 장',
-                ),
-                selected: exampleIndex == i,
-                onSelected: (_) => setState(() => exampleIndex = i),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        ResponsivePair(
-          left: Panel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Picture(
-                  asset: 'assets/${item['photo']}',
-                  label: item['title'] as String,
-                ),
-                const SizedBox(height: 12),
-                Text(item['title'] as String, style: sectionHeading),
-                const SizedBox(height: 4),
-                const Text('정답 라벨 · 토마토 황화잎말림바이러스병', style: secondaryText),
-              ],
-            ),
-          ),
-          right: PredictionView(result: item, archived: true),
-        ),
-      ],
-    );
-  }
 }
 
-class _ShootingExample extends StatelessWidget {
-  const _ShootingExample();
+class _ShotTips extends StatelessWidget {
+  const _ShotTips();
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: edge),
-          borderRadius: BorderRadius.circular(19),
+  Widget build(BuildContext context) => const Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('잘 찍는 법', style: sectionHeading),
+            SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Tip(Icons.zoom_in_rounded, '잎 한 장을\n화면 가득'),
+                _Tip(Icons.wb_sunny_outlined, '밝은 곳에서\n그림자 없이'),
+                _Tip(Icons.crop_original_rounded, '뒤 배경은\n단순하게'),
+              ],
+            ),
+          ],
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
+      );
+}
+
+class _Tip extends StatelessWidget {
+  const _Tip(this.icon, this.text);
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: tint,
+              child: Icon(icon, color: accent),
+            ),
+            const SizedBox(height: 8),
+            Text(text, style: caption, textAlign: TextAlign.center),
+          ],
+        ),
+      );
+}
+
+class _Note extends StatelessWidget {
+  const _Note({required this.icon, required this.title, required this.body});
+  final IconData icon;
+  final String title, body;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Panel(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final height = (constraints.maxWidth * .96)
-                        .clamp(175.0, 318.0)
-                        .toDouble();
-                    return SizedBox(
-                      height: height,
-                      width: double.infinity,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ColoredBox(
-                            color: const Color(0xffefeee8),
-                            child: Image.asset(
-                              'demo/strawberry_healthy.jpg',
-                              fit: constraints.maxWidth > 410
-                                  ? BoxFit.contain
-                                  : BoxFit.cover,
-                              alignment: const Alignment(0, -.2),
-                              semanticLabel: '촬영 예시, 잎맥과 잎 가장자리가 선명한 딸기 잎',
-                            ),
-                          ),
-                          Center(
-                            child: SizedBox(
-                              width: height * .87,
-                              height: height * .87,
-                              child: CustomPaint(painter: const _Viewfinder()),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(7, 9, 7, 6),
-                child: Row(
+              Icon(icon, color: accent, size: 22),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.center_focus_strong_outlined,
-                      color: accent,
-                      size: 17,
-                    ),
-                    SizedBox(width: 6),
-                    Text(
-                      '촬영 예시',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                        color: ink,
-                      ),
-                    ),
-                    Spacer(),
-                    Text('딸기 잎', style: caption),
+                    Text(title,
+                        style: const TextStyle(
+                            color: ink, fontWeight: FontWeight.w700)),
+                    if (body.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(body, style: secondaryText),
+                    ],
                   ],
                 ),
               ),
@@ -815,37 +776,43 @@ class _ShootingExample extends StatelessWidget {
       );
 }
 
-class _Viewfinder extends CustomPainter {
-  const _Viewfinder();
+class _CaptureCard extends StatelessWidget {
+  const _CaptureCard({required this.onTap});
+  final VoidCallback? onTap;
   @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    const arm = 13.0;
-    final outline = Path()
-      ..moveTo(0, arm)
-      ..lineTo(0, 0)
-      ..lineTo(arm, 0)
-      ..moveTo(w - arm, 0)
-      ..lineTo(w, 0)
-      ..lineTo(w, arm)
-      ..moveTo(w, h - arm)
-      ..lineTo(w, h)
-      ..lineTo(w - arm, h)
-      ..moveTo(arm, h)
-      ..lineTo(0, h)
-      ..lineTo(0, h - arm);
-    canvas.drawPath(
-      outline,
-      Paint()
-        ..color = const Color(0xddffffff)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Viewfinder oldDelegate) => false;
+  Widget build(BuildContext context) => PressScale(
+        child: Material(
+          color: accent,
+          borderRadius: BorderRadius.circular(22),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: const Padding(
+              padding: EdgeInsets.symmetric(vertical: 42, horizontal: 16),
+              child: Column(
+                children: [
+                  Icon(Icons.photo_camera_rounded,
+                      size: 52, color: Colors.white),
+                  SizedBox(height: 12),
+                  Text(
+                    '잎 촬영하기',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    '잎 한 장이 크게 보이게',
+                    style: TextStyle(fontSize: 14, color: tint),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class _AnalysisWait extends StatelessWidget {

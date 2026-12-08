@@ -5,7 +5,7 @@ import re
 from math import isfinite
 from pathlib import Path
 
-DEFAULT_THRESHOLD = 0.60
+DEFAULT_THRESHOLD = 0.80
 
 CROPS_KO = {
     "Apple": "사과", "Blueberry": "블루베리", "Cherry_(including_sour)": "체리",

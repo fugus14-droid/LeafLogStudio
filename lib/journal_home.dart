@@ -6,7 +6,20 @@ import 'package:flutter/material.dart';
 
 import 'journal_client.dart';
 import 'journal_editor.dart';
+import 'motion.dart';
+import 'salpimi.dart';
 import 'results.dart';
+
+const changes = ['좋아짐', '비슷', '번짐'];
+final _changeTag = RegExp(r'^\[변화: ([^\]]+)\]\s*');
+
+/// 사용자가 고른 변화는 서버 구조를 바꾸지 않고 메모 앞머리에 남긴다.
+String? changeOf(String memo) => _changeTag.firstMatch(memo)?.group(1);
+
+String withChange(String memo, String change) {
+  final text = '[변화: $change] ${memo.replaceFirst(_changeTag, '')}'.trim();
+  return text.length > 2000 ? text.substring(0, 2000) : text;
+}
 
 class JournalHome extends StatefulWidget {
   const JournalHome({super.key, required this.api, this.draft});
@@ -289,8 +302,11 @@ class AccountGate extends StatefulWidget {
 
 class _AccountGateState extends State<AccountGate> {
   final email = TextEditingController(), password = TextEditingController();
-  bool registering = false, busy = false, visible = false;
+  bool registering = false, visible = false;
+  ActionState state = ActionState.idle;
+  bool get busy => state != ActionState.idle;
   String error = '';
+  int failures = 0;
   @override
   void dispose() {
     email.dispose();
@@ -301,11 +317,14 @@ class _AccountGateState extends State<AccountGate> {
   Future<void> submit() async {
     if (busy) return;
     if (email.text.trim().isEmpty || password.text.isEmpty) {
-      setState(() => error = '이메일과 비밀번호를 입력해 주세요.');
+      setState(() {
+        error = '이메일과 비밀번호를 입력해 주세요.';
+        failures++;
+      });
       return;
     }
     setState(() {
-      busy = true;
+      state = ActionState.busy;
       error = '';
     });
     try {
@@ -314,85 +333,172 @@ class _AccountGateState extends State<AccountGate> {
         'password': password.text,
       });
       password.clear();
-      await widget.after();
+      if (!mounted) return;
+      setState(() => state = ActionState.done);
+      // 완료 표시를 잠깐 보여준 뒤 넘어간다.
+      await Future<void>.delayed(const Duration(milliseconds: 650));
+      if (mounted) await widget.after();
     } catch (e) {
-      if (mounted) setState(() => error = e.toString());
+      if (mounted) {
+        setState(() {
+          error = e.toString();
+          failures++;
+        });
+      }
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted) setState(() => state = ActionState.idle);
     }
   }
+
+  InputDecoration field(String label, IconData icon) => InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon, size: 21),
+        filled: true,
+        fillColor: Colors.white,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: edge),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: edge),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: accent, width: 2),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) => AutofillGroup(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PageHeading(
-              registering ? '잎살핌 회원가입' : '내 관찰 일지',
+            const Center(child: Salpimi(size: 92)),
+            const SizedBox(height: 10),
+            Text(
+              registering ? '처음 오셨네요' : '다시 만나 반가워요',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  fontSize: 24, fontWeight: FontWeight.w700, color: ink),
+            ),
+            const SizedBox(height: 6),
+            Text(
               widget.hasDraft
-                  ? '로그인하면 방금 선택한 잎을 이어서 기록해요.'
-                  : '로그인하면 내 실습 장소와 날짜별 잎 사진을 다시 볼 수 있어요.',
+                  ? '로그인하면 방금 찍은 잎을 이어서 저장해요.'
+                  : '내 작물의 사진과 변화를 모아 둘게요.',
+              textAlign: TextAlign.center,
+              style: secondaryText,
             ),
             const SizedBox(height: 20),
-            TextField(
-              controller: email,
-              enabled: !busy,
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              autocorrect: false,
-              decoration: formLabel('이메일'),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: password,
-              enabled: !busy,
-              obscureText: !visible,
-              autofillHints: [
-                registering
-                    ? AutofillHints.newPassword
-                    : AutofillHints.password,
+            SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: false, label: Text('로그인')),
+                ButtonSegment(value: true, label: Text('회원가입')),
               ],
-              onSubmitted: (_) => submit(),
-              decoration: formLabel('비밀번호').copyWith(
-                helperText: registering ? '15자 이상 · 공백 사용 가능' : null,
-                suffixIcon: IconButton(
-                  tooltip: visible ? '비밀번호 가리기' : '비밀번호 보기',
-                  onPressed: () => setState(() => visible = !visible),
-                  icon: Icon(
-                    visible
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                  ),
-                ),
-              ),
-            ),
-            if (error.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(error, style: const TextStyle(color: Colors.brown)),
-              ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: busy ? null : submit,
-              child: Text(
-                busy
-                    ? '확인 중…'
-                    : registering
-                        ? '계정 만들기'
-                        : '로그인',
-              ),
-            ),
-            TextButton(
-              onPressed: busy
+              selected: {registering},
+              onSelectionChanged: busy
                   ? null
-                  : () => setState(() {
-                        registering = !registering;
+                  : (value) => setState(() {
+                        registering = value.first;
                         error = '';
                         password.clear();
                       }),
-              child: Text(registering ? '기존 계정으로 로그인' : '잎살핌 회원가입'),
+            ),
+            const SizedBox(height: 16),
+            Shake(
+              count: failures,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: email,
+                    enabled: !busy,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    autocorrect: false,
+                    textInputAction: TextInputAction.next,
+                    decoration: field('이메일', Icons.mail_outline_rounded),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: password,
+                    enabled: !busy,
+                    obscureText: !visible,
+                    autofillHints: [
+                      registering
+                          ? AutofillHints.newPassword
+                          : AutofillHints.password,
+                    ],
+                    onSubmitted: (_) => submit(),
+                    decoration:
+                        field('비밀번호', Icons.lock_outline_rounded).copyWith(
+                      helperText: registering ? '8자 이상 · 공백 사용 가능' : null,
+                      suffixIcon: IconButton(
+                        tooltip: visible ? '비밀번호 가리기' : '비밀번호 보기',
+                        onPressed: () => setState(() => visible = !visible),
+                        icon: Icon(
+                          visible
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              child: error.isEmpty
+                  ? const SizedBox(width: double.infinity)
+                  : Semantics(
+                      liveRegion: true,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(error,
+                            style: const TextStyle(color: Color(0xff993c1d))),
+                      ),
+                    ),
+            ),
+            const SizedBox(height: 18),
+            ActionButton(
+              state: state,
+              label: registering ? '계정 만들기' : '로그인',
+              busyLabel: '확인 중',
+              doneLabel: registering ? '가입했어요' : '로그인됐어요',
+              onPressed: submit,
             ),
           ],
+        ),
+      );
+}
+
+/// 로그인에 성공하면 이전 화면으로 돌아간다.
+class LoginPage extends StatelessWidget {
+  const LoginPage({super.key, required this.api});
+  final JournalApi api;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(backgroundColor: paper),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  AccountGate(
+                    api: api,
+                    hasDraft: false,
+                    after: () async => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       );
 }
@@ -502,6 +608,65 @@ class _JournalDetailState extends State<JournalDetail> {
     );
     if (id != null && mounted) await load();
   }
+
+  Future<void> markChange(JsonMap v, String change) async {
+    try {
+      await widget.api.json('PATCH', 'visits/${v['id']}', {
+        'day': v['day'] as String,
+        'memo': withChange(v['memo'] as String, change),
+      });
+      await load();
+    } catch (e) {
+      if (mounted) setState(() => error = e.toString());
+    }
+  }
+
+  Widget changeCard(List<JsonMap> photos) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  for (final v in [photos[1], photos[0]])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Column(
+                          children: [
+                            PrivatePicture(
+                              key: ValueKey(v['id']),
+                              api: widget.api,
+                              id: v['id'] as String,
+                              label: '${v['day']} 비교 사진',
+                              height: 140,
+                            ),
+                            Text(v['day'] as String, style: caption),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Text('어떻게 달라졌나요?', style: sectionHeading),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final change in changes)
+                    ChoiceChip(
+                      label: Text(change),
+                      selected: changeOf(photos[0]['memo'] as String) == change,
+                      onSelected: (_) => markChange(photos[0], change),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
 
   Future<void> edit(JsonMap v) async {
     String memo = v['memo'] as String;
@@ -625,8 +790,10 @@ class _JournalDetailState extends State<JournalDetail> {
                   FilledButton.icon(
                     onPressed: add,
                     icon: const Icon(Icons.add_a_photo_outlined),
-                    label: const Text('같은 잎에 기록 추가'),
+                    label: const Text('같은 잎 다시 찍기'),
                   ),
+                  const SizedBox(height: 12),
+                  if (photos.length > 1) changeCard(photos),
                   if (photos.length > 1)
                     OutlinedButton(
                       onPressed: () => Navigator.push<void>(
@@ -636,7 +803,7 @@ class _JournalDetailState extends State<JournalDetail> {
                               CompareVisits(api: widget.api, entries: photos),
                         ),
                       ),
-                      child: const Text('두 날짜 사진 비교'),
+                      child: const Text('다른 날짜끼리 비교'),
                     )
                   else
                     const Padding(
