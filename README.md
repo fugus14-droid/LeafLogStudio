@@ -1,25 +1,16 @@
----
-title: 잎살핌 LeafLogStudio
-emoji: 🌿
-colorFrom: green
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # 잎살핌 · LeafLogStudio
 
 잎 사진 한 장으로 병해 후보를 확인하고, 같은 잎을 날짜별로 이어서 살펴보는 Flutter + FastAPI 웹 앱입니다. 확실하지 않으면 병명을 말하지 않습니다.
 
 ## 접속 주소
 
-| 어디서 | 주소 |
-|---|---|
-| 앱을 실행한 PC | http://127.0.0.1:8765 |
-| 휴대폰·다른 PC | 아래 "다른 기기에서 열기"로 만드는 임시 HTTPS 주소 |
+**https://ipsalpim-434686072464.asia-northeast3.run.app/**
 
-상시 운영하는 공개 주소는 없습니다. 임시 주소는 켤 때마다 바뀌므로 팀원에게 직접 전달합니다.
+Google Cloud Run에 배포한 주소입니다. 휴대폰에서도 열 수 있고, 처음 접속할 때는 시간이 조금 걸릴 수 있습니다.
+
+- GitHub에 push해도 자동으로 반영되지 않습니다. [배포 안내](DEPLOY_KO.md)대로 화면을 빌드한 뒤 다시 배포해야 합니다.
+- Cloud Run에서 영구 저장소를 연결하지 않으면 로그인과 내 작물 저장은 동작하지 않습니다.
+- 직접 실행하면 `http://127.0.0.1:8765`로 접속합니다.
 
 ## 주요 기능
 
@@ -52,19 +43,6 @@ flutter pub get
 ```powershell
 flutter build web --release
 ```
-
-## 다른 기기에서 열기
-
-서버를 켠 상태에서 [cloudflared](https://github.com/cloudflare/cloudflared/releases)로 임시 HTTPS 주소를 만듭니다. 포트는 실행 중인 서버에 맞춥니다.
-
-```powershell
-cloudflared tunnel --url http://127.0.0.1:8765
-```
-
-- 출력되는 `https://....trycloudflare.com`이 접속 주소입니다.
-- PC가 켜져 있고 절전 상태가 아닐 때만 열립니다.
-- 주소를 아는 사람은 누구나 접속하고 가입할 수 있습니다. 공개된 곳에 올리지 마세요.
-- `429` 오류는 요청 제한입니다. 시간을 두고 다시 시도합니다.
 
 ## 모델
 
