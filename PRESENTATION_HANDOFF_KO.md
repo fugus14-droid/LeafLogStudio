@@ -141,4 +141,4 @@ $env:LEAF_DEV_ALLOW_HTTP="1"; .\.venv\Scripts\python.exe -m uvicorn plant_upgrad
 
 ## 10. 팀원 PC에서 실행하려면
 
-이 변경(화면 수정, 새 모델 `results/A_extra_field_data.keras`, 설정)은 아직 커밋과 push 전입니다. 올린 뒤에 팀원이 받아야 같은 결과가 나옵니다.
+이 변경(화면 수정, 새 모델 `results/A_extra_field_data.keras`, 설정)은 `feat/colab-retrain` 브랜치에 있습니다. 팀 저장소에서 이 브랜치를 받아야 같은 결과가 나옵니다 (`main`에는 아직 없습니다).
