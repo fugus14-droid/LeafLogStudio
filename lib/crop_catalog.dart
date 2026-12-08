@@ -21,10 +21,17 @@ class _CropCatalogState extends State<CropCatalog> {
   String? chosenCrop;
   bool? chosenHealthy;
 
-  Future<void> openFilter(Set<String> crops) => showModalBottomSheet<void>(
+  bool matches(JsonMap e) =>
+      (chosenCrop == null || e['crop'] == chosenCrop) &&
+      (chosenHealthy == null || isHealthy(e) == chosenHealthy);
+
+  static bool isHealthy(JsonMap e) => object(e['guide'])?['kind'] == 'healthy';
+
+  Future<void> openFilter(List<JsonMap> entries) => showModalBottomSheet<void>(
         context: context,
         showDragHandle: true,
         isScrollControlled: true,
+        backgroundColor: Colors.white,
         builder: (_) => StatefulBuilder(
           builder: (sheet, refresh) {
             void pick(VoidCallback change) {
@@ -32,49 +39,55 @@ class _CropCatalogState extends State<CropCatalog> {
               refresh(() {});
             }
 
+            final count = entries.where(matches).length;
             return SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('작물', style: sectionHeading),
-                    const SizedBox(height: 8),
+                    _TypeSwitch(
+                      value: chosenHealthy,
+                      onChanged: (value) => pick(() => chosenHealthy = value),
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        const Text('작물', style: sectionHeading),
+                        const Spacer(),
+                        TextButton(
+                          onPressed: chosenCrop == null && chosenHealthy == null
+                              ? null
+                              : () => pick(() {
+                                    chosenCrop = null;
+                                    chosenHealthy = null;
+                                  }),
+                          child: const Text('초기화'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (final crop in <String?>[null, ...crops])
-                          ChoiceChip(
-                            label: Text(crop ?? '전체'),
+                        for (final crop
+                            in entries.map((e) => e['crop'] as String).toSet())
+                          _CropPill(
+                            name: crop,
                             selected: chosenCrop == crop,
-                            onSelected: (_) => pick(() => chosenCrop = crop),
+                            // 한 번 더 누르면 선택을 풀어 모든 작물을 본다.
+                            onTap: () => pick(() =>
+                                chosenCrop = chosenCrop == crop ? null : crop),
                           ),
                       ],
                     ),
-                    const SizedBox(height: 16),
-                    const Text('종류', style: sectionHeading),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final (value, name) in const [
-                          (null, '전체'),
-                          (false, '병해'),
-                          (true, '정상'),
-                        ])
-                          ChoiceChip(
-                            label: Text(name),
-                            selected: chosenHealthy == value,
-                            onSelected: (_) =>
-                                pick(() => chosenHealthy = value),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 18),
-                    FilledButton(
-                      onPressed: () => Navigator.pop(sheet),
-                      child: const Text('결과 보기'),
+                    const SizedBox(height: 22),
+                    PressScale(
+                      child: FilledButton(
+                        onPressed: () => Navigator.pop(sheet),
+                        child: Text(count == 0 ? '맞는 항목이 없어요' : '$count개 보기'),
+                      ),
                     ),
                   ],
                 ),
@@ -83,6 +96,7 @@ class _CropCatalogState extends State<CropCatalog> {
           },
         ),
       );
+
   @override
   void initState() {
     super.initState();
@@ -173,13 +187,11 @@ class _CropCatalogState extends State<CropCatalog> {
           (_) => openEntry(context, selected.first),
         );
       }
-      final crops = entries.map((e) => e['crop'] as String).toSet();
-      final visible = entries
-          .where((e) =>
-              (chosenCrop == null || e['crop'] == chosenCrop) &&
-              (chosenHealthy == null ||
-                  (object(e['guide'])?['kind'] == 'healthy') == chosenHealthy))
-          .toList();
+      // 병해를 먼저, 정상 잎은 뒤에 보여준다.
+      final visible = [
+        ...entries.where((e) => matches(e) && !isHealthy(e)),
+        ...entries.where((e) => matches(e) && isHealthy(e)),
+      ];
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -189,7 +201,7 @@ class _CropCatalogState extends State<CropCatalog> {
             children: [
               PressScale(
                 child: OutlinedButton.icon(
-                  onPressed: () => openFilter(crops),
+                  onPressed: () => openFilter(entries),
                   icon: const Icon(Icons.tune_rounded, size: 19),
                   label: const Text('필터'),
                 ),
@@ -309,5 +321,108 @@ class _EntryCard extends StatelessWidget {
         ),
       ),
     ));
+  }
+}
+
+class _CropPill extends StatelessWidget {
+  const _CropPill({
+    required this.name,
+    required this.selected,
+    required this.onTap,
+  });
+  final String name;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        selected: selected,
+        child: PressScale(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              decoration: BoxDecoration(
+                color: selected ? accent : Colors.white,
+                border: Border.all(color: selected ? accent : edge),
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Text(
+                name,
+                style: TextStyle(color: selected ? Colors.white : ink),
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
+/// 선택 표시가 옆으로 미끄러지는 3칸 전환.
+class _TypeSwitch extends StatelessWidget {
+  const _TypeSwitch({required this.value, required this.onChanged});
+  final bool? value;
+  final ValueChanged<bool?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    const options = <(bool?, String)>[(null, '전체'), (false, '병해'), (true, '정상')];
+    final index = options.indexWhere((o) => o.$1 == value);
+    return Container(
+      height: 46,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xffe4ece8),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Stack(
+        children: [
+          AnimatedAlign(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment(index - 1.0, 0),
+            child: FractionallySizedBox(
+              widthFactor: 1 / 3,
+              heightFactor: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+              ),
+            ),
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (option, name) in options)
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    selected: value == option,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onChanged(option),
+                      child: Center(
+                        child: Text(
+                          name,
+                          style: TextStyle(
+                            color: value == option ? ink : muted,
+                            fontWeight: value == option
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

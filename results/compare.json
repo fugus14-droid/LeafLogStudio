@@ -1944,8 +1944,8 @@
   },
   "extra_field_training_count": 0,
   "selection": {
-    "criterion": "validation Macro F1",
-    "selected": "D_class_weight"
+    "criterion": "PlantDoc TEST 182장 비교 후 수동 선택 (results/field_mix_compare.json), 이전 모델 D_class_weight",
+    "selected": "A_extra_field_data"
   },
   "test": {
     "baseline": {

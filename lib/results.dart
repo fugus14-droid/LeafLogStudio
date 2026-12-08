@@ -81,33 +81,6 @@ class Panel extends StatelessWidget {
       );
 }
 
-class ResponsivePair extends StatelessWidget {
-  const ResponsivePair({super.key, required this.left, required this.right});
-
-  final Widget left;
-  final Widget right;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth >= 630) {
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: left),
-                const SizedBox(width: 16),
-                Expanded(child: right),
-              ],
-            );
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [left, const SizedBox(height: 14), right],
-          );
-        },
-      );
-}
-
 class Picture extends StatelessWidget {
   const Picture({
     super.key,
@@ -413,10 +386,12 @@ class _LiveResult extends StatelessWidget {
             diagnosis == null;
     final outline =
         cropped && !previewOnly ? _CropOutline.fromLocation(location) : null;
-    final editableRegion =
-        held && route == 'leaf_crop' && photo != null && onRegionChanged != null
-            ? _CropOutline.fromLocation(location)
-            : null;
+    final editableRegion = held &&
+            (route == 'leaf_crop' || route == 'whole_closeup') &&
+            photo != null &&
+            onRegionChanged != null
+        ? _CropOutline.fromLocation(location)
+        : null;
     final useOriginal = route == 'whole_closeup';
     final picture =
         cropped ? base64Decode(thumbnail) : (useOriginal ? photo : null);
@@ -580,7 +555,6 @@ class _Verdict extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = healthy ? const Color(0xff085041) : const Color(0xff712b13);
-    final score = first['score'];
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -603,7 +577,7 @@ class _Verdict extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(score is num && score >= .9 ? '일치도 높음' : '일치도 보통',
+          Text('틀릴 수 있어요. 실제 잎과 비교해 주세요.',
               style: TextStyle(color: color, fontSize: 14)),
         ],
       ),

@@ -19,7 +19,7 @@ import 'my_crops.dart';
 import 'motion.dart';
 import 'crop_catalog.dart';
 
-enum Screen { journal, diagnose, catalog, examples, evaluation }
+enum Screen { journal, diagnose, catalog, evaluation }
 
 void main() => runApp(const LeafApp());
 
@@ -82,7 +82,6 @@ class LeafPage extends StatefulWidget {
 
 class _LeafPageState extends State<LeafPage> {
   Screen screen = Screen.journal;
-  List<JsonMap> examples = [];
   JsonMap? evaluation;
   Map<String, String> crops = {};
   int? classCount;
@@ -94,14 +93,12 @@ class _LeafPageState extends State<LeafPage> {
   String? error;
   String? diagnosisNotice;
   String? catalogLabel;
-  String? exampleError;
   bool ready = false;
   bool roiReady = false;
   bool checking = true;
   bool busy = false;
   bool picking = false;
   final scroll = ScrollController();
-  int exampleIndex = 1;
   late final JournalApi journal = JournalApi(endpoint);
 
   Uri endpoint(String path) {
@@ -118,26 +115,8 @@ class _LeafPageState extends State<LeafPage> {
   void initState() {
     super.initState();
     if (kIsWeb && Uri.base.fragment == 'evaluation') screen = Screen.evaluation;
-    unawaited(loadExamples());
     unawaited(loadEvaluation());
     unawaited(refreshServer());
-  }
-
-  Future<void> loadExamples() async {
-    try {
-      final bundle = object(
-        jsonDecode(await rootBundle.loadString('assets/replay_results.json')),
-      )!;
-      final records = objects(bundle['examples']);
-      if (!mounted) return;
-      setState(() {
-        examples = records;
-        exampleIndex = records.length > 1 ? 1 : 0;
-        if (records.isEmpty) exampleError = '저장된 예시가 없어요.';
-      });
-    } catch (_) {
-      if (mounted) setState(() => exampleError = '저장된 예시를 불러오지 못했어요.');
-    }
   }
 
   Future<void> loadEvaluation() async {
@@ -382,7 +361,7 @@ class _LeafPageState extends State<LeafPage> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          leading: screen == Screen.examples || screen == Screen.evaluation
+          leading: screen == Screen.evaluation
               ? BackButton(onPressed: () => openScreen(Screen.diagnose))
               : null,
           elevation: 0,
@@ -459,7 +438,6 @@ class _LeafPageState extends State<LeafPage> {
                           api: journal,
                           initialLabel: catalogLabel,
                         ),
-                      Screen.examples => buildExamples(),
                       Screen.evaluation => EvaluationView(report: evaluation),
                     },
                   ),
@@ -595,6 +573,8 @@ class _LeafPageState extends State<LeafPage> {
               initialValue: crop,
               decoration: const InputDecoration(
                 labelText: '작물',
+                helperText: '작물을 고르면 훨씬 정확해요',
+                helperStyle: TextStyle(color: accent, fontSize: 13),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(),
@@ -663,10 +643,9 @@ class _LeafPageState extends State<LeafPage> {
             ),
           ),
         if (!busy && image == null)
-          TextButton.icon(
-            onPressed: () => openScreen(Screen.examples),
-            icon: const Icon(Icons.photo_library_outlined),
-            label: const Text('토마토 촬영 예시 보기'),
+          const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: _ShotTips(),
           ),
         if (!busy && !checking && !ready) ...[
           const SizedBox(height: 12),
@@ -689,36 +668,30 @@ class _LeafPageState extends State<LeafPage> {
             shape: const Border(),
             collapsedShape: const Border(),
             title: const Text('지원 작물 · 진단 한계', style: secondaryText),
-            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
             childrenPadding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
             children: [
-              if (ready && crops.isNotEmpty) ...[
-                Text(
-                  '지원 작물 ${crops.length}종${classCount == null ? '' : ' · 정상·병해 ${classCount}개 항목'}',
-                  style: sectionHeading,
-                ),
-                Text(crops.values.join(', '), style: secondaryText),
-                const SizedBox(height: 8),
-              ] else
-                const Text('모델이 연결되면 지원 작물을 확인할 수 있어요.', style: secondaryText),
+              _Note(
+                icon: Icons.eco_outlined,
+                title: ready && crops.isNotEmpty
+                    ? '작물 ${crops.length}종을 살펴요'
+                    : '모델이 연결되면 지원 작물을 보여드려요',
+                body: crops.values.join(' · '),
+              ),
+              const _Note(
+                icon: Icons.wb_sunny_outlined,
+                title: '틀릴 수 있는 경우',
+                body: '밭에서 찍은 사진이나 목록에 없는 병해는 틀릴 수 있어요.',
+              ),
               if (threshold != null)
-                Text(
-                  '첫 후보 점수가 ${percent(threshold, 0)} 미만이면 판정을 보류해요.',
-                  style: secondaryText,
+                _Note(
+                  icon: Icons.help_outline_rounded,
+                  title: '확실하지 않으면 보류해요',
+                  body: '일치도가 ${percent(threshold, 0)}보다 낮으면 병명을 말하지 않아요.',
                 ),
-              const Text(
-                '단순한 배경의 PlantVillage 잎 사진으로 학습했어요. 밭에서 찍은 사진은 결과가 달라질 수 있어요. 목록에 없는 작물이나 병해도 학습한 후보로 표시될 수 있어요.',
-                style: secondaryText,
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'JPG · PNG · WebP, 최대 10MB. 로그인 중에는 완료된 진단이 내 진단 기록에 저장돼요.',
-                style: secondaryText,
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                '진단만 한 사진은 보관하지 않아요. 로그인 후 내 일지에 저장을 누른 사진은 계정에 보관해요.',
-                style: secondaryText,
+              const _Note(
+                icon: Icons.lock_outline_rounded,
+                title: '사진 보관',
+                body: '사진은 내 작물에 저장을 누를 때만 보관해요. 로그인 중에는 진단 결과가 기록에 남아요.',
               ),
             ],
           ),
@@ -726,51 +699,81 @@ class _LeafPageState extends State<LeafPage> {
       ],
     );
   }
+}
 
-  Widget buildExamples() {
-    if (exampleError case final message?) return Text(message);
-    if (examples.isEmpty) return const LinearProgressIndicator();
-    final item = examples[exampleIndex];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const PageHeading('예시 사진', '같은 토마토 병해가 잎 사진과 현장 사진에서 어떻게 보이는지 확인해요.'),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
+class _ShotTips extends StatelessWidget {
+  const _ShotTips();
+  @override
+  Widget build(BuildContext context) => const Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (var i = 0; i < examples.length; i++)
-              ChoiceChip(
-                label: Text(
-                  examples[i]['dataset'] == 'PlantDoc' ? '줄기·배경 포함' : '잎 한 장',
-                ),
-                selected: exampleIndex == i,
-                onSelected: (_) => setState(() => exampleIndex = i),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        ResponsivePair(
-          left: Panel(
-            child: Column(
+            Text('잘 찍는 법', style: sectionHeading),
+            SizedBox(height: 12),
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Picture(
-                  asset: 'assets/${item['photo']}',
-                  label: item['title'] as String,
-                ),
-                const SizedBox(height: 12),
-                Text(item['title'] as String, style: sectionHeading),
-                const SizedBox(height: 4),
-                const Text('정답 라벨 · 토마토 황화잎말림바이러스병', style: secondaryText),
+                _Tip(Icons.zoom_in_rounded, '잎 한 장을\n화면 가득'),
+                _Tip(Icons.wb_sunny_outlined, '밝은 곳에서\n그림자 없이'),
+                _Tip(Icons.crop_original_rounded, '뒤 배경은\n단순하게'),
               ],
             ),
-          ),
-          right: PredictionView(result: item, archived: true),
+          ],
         ),
-      ],
-    );
-  }
+      );
+}
+
+class _Tip extends StatelessWidget {
+  const _Tip(this.icon, this.text);
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: tint,
+              child: Icon(icon, color: accent),
+            ),
+            const SizedBox(height: 8),
+            Text(text, style: caption, textAlign: TextAlign.center),
+          ],
+        ),
+      );
+}
+
+class _Note extends StatelessWidget {
+  const _Note({required this.icon, required this.title, required this.body});
+  final IconData icon;
+  final String title, body;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Panel(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: accent, size: 22),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: const TextStyle(
+                            color: ink, fontWeight: FontWeight.w700)),
+                    if (body.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(body, style: secondaryText),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
 }
 
 class _CaptureCard extends StatelessWidget {

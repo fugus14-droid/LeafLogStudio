@@ -7,12 +7,7 @@ def analysis_input(photo, detector=locate_leaves):
     regions = detector(photo, limit=1)
     if not regions:
         return photo, None, "no_leaf"
-    region = regions[0]
-    left, top, right, bottom = region.box
-    width, height = photo.size
-    span_x = (right - left) / width
-    span_y = (bottom - top) / height
-    # Keep the full photo when one leaf already occupies most of both dimensions.
-    mode = "whole_closeup" if span_x >= 0.62 and span_y >= 0.67 else "leaf_crop"
-    return (region.crop(photo) if mode == "leaf_crop" else photo), region, mode
+    # 자동으로 잘라 넣으면 정확도가 떨어졌다(단순 배경 96%→37%, 밭 50%→36%).
+    # 검출은 잎이 있는지 확인하고 직접 영역을 고를 때의 시작 상자로만 쓴다.
+    return photo, regions[0], "whole_closeup"
 
