@@ -5,12 +5,17 @@
 !plant_upgrade/
 !plant_upgrade/*.py
 !plant_upgrade/disease_guides.json
+!plant_upgrade/jnu_farms.json
+!assets/
+!assets/catalog/
+!assets/catalog/photos.json
 !results/
 !results/*.keras
 !results/*.json
 !results/leaf_detector.pt
 !web_preview/
 !web_preview/**
+!leaflogstudio.html
 !build/
 !build/web/
 !build/web/**
